@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Буквы</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: sans-serif; background: #1E1633; color: #fff; padding: 14px; }
+  .top { text-align: center; margin-bottom: 14px; }
+  .top h1 { font-size: 24px; color: #FFD75A; }
+  .top .v { font-size: 11px; color: #9d8fc4; margin-top: 3px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 520px; margin: 0 auto; }
+  .lt {
+    background: #2B2050; border: 2px solid #463682; border-radius: 14px;
+    padding: 16px 0; text-align: center; font-size: 30px; font-weight: bold;
+    cursor: pointer; transition: transform .07s;
+  }
+  .lt:active { transform: scale(.92); background: #372a68; }
+  .lt .ru { display: block; font-size: 13px; color: #9d8fc4; margin-top: 4px; font-weight: normal; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Буквы</h1>
+  <div class="v">MAV-store &middot; v1</div>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+// ====== ЕДИНЫЙ ЗВУКОВОЙ БЛОК (работает в апсторе) ======
+// 1) бип — Web Audio (работает всегда)
+var actx = null;
+function beep(freq, dur) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.connect(g); g.connect(actx.destination);
+    o.frequency.value = freq || 600;
+    g.gain.setValueAtTime(0.15, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + (dur || 0.12));
+    o.start(); o.stop(actx.currentTime + (dur || 0.12));
+  } catch(e) {}
+}
+// 2) голос — онлайн-озвучка (работает в апсторе и в браузере)
+function speak(text, lang) {
+  try {
+    var a = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + (lang || 'en') + '&q=' + encodeURIComponent(text));
+    a.play();
+  } catch(e) {}
+}
+// ====== ИГРА ======
+var LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+var RU = {A:'эй',B:'би',C:'си',D:'ди',E:'и',F:'эф',G:'джи',H:'эйч',I:'ай',J:'джей',K:'кей',L:'эл',M:'эм',N:'эн',O:'оу',P:'пи',Q:'кью',R:'ар',S:'эс',T:'ти',U:'ю',V:'ви',W:'дабл-ю',X:'экс',Y:'уай',Z:'зэд'};
+var g = document.getElementById('grid');
+LETTERS.forEach(function(L){
+  var d = document.createElement('div');
+  d.className = 'lt';
+  d.innerHTML = L + '<span class="ru">' + RU[L] + '</span>';
+  d.addEventListener('click', function(){
+    beep(600, 0.12);
+    speak(L, 'en');
+  });
+  g.appendChild(d);
+});
+</script>
+</body>
+</html>
