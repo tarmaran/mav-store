@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звук [i] — тренажёр</title>
+<style>
+  body { margin:0; background:#1A1028; color:#fff; font-family:sans-serif;
+         display:flex; flex-direction:column; align-items:center; }
+  h1 { color:#B98CFF; margin:16px 0 4px; }
+  p  { color:#C9B6E8; margin:0 0 12px; font-size:14px; }
+  h2 { color:#B98CFF; margin:20px 0 8px; font-size:18px; }
+  .grid { display:grid; grid-template-columns:repeat(4, 82px); gap:10px;
+          padding:8px 12px; }
+  .word { background:#2B1B4A; border-radius:14px; width:82px; height:92px;
+          display:flex; flex-direction:column; align-items:center;
+          justify-content:center; user-select:none; }
+  .word:active { background:#5B2E91; }
+  .word .em { font-size:30px; }
+  .word .en { margin-top:4px; font-size:13px; font-weight:bold; }
+  .word .ru { font-size:10px; color:#C9B6E8; }
+  .quiz { background:#2B1B4A; border-radius:16px; padding:16px;
+          margin:8px 12px 32px; text-align:center; max-width:340px; }
+  .saybtn { background:#FFC83D; color:#1A1028; border:none; font-weight:bold;
+            font-size:16px; padding:10px 22px; border-radius:12px; margin:8px; }
+  .saybtn:active { background:#FFD970; }
+  .opts { display:flex; gap:8px; justify-content:center; margin-top:10px; }
+  .opt { background:#5B2E91; border:none; color:#fff; font-weight:bold;
+         font-size:15px; padding:10px 14px; border-radius:12px; }
+  .opt:active { background:#7A4FC4; }
+  .score { color:#FFC83D; font-size:13px; margin-top:10px; }
+  .back { color:#C9B6E8; margin-bottom:16px; font-size:13px;
+          text-decoration:none; }
+</style>
+</head>
+<body>
+  <a class="back" href="index.html">← витрина</a>
+  <h1>Звук [i]</h1>
+  <p>Тренажёр английских слов</p>
+
+  <h2>Слова</h2>
+  <p>Нажми на картинку — услышишь слово</p>
+  <div class="grid" id="grid"></div>
+
+  <h2>Слушай и выбери</h2>
+  <div class="quiz">
+    <div style="font-size:34px">👂</div>
+    <button class="saybtn" id="repeat">🔊 Прослушать</button>
+    <div class="opts" id="opts"></div>
+    <div class="score" id="score">Правильно: 0</div>
+  </div>
+
+<script>
+// === СПИСОК СЛОВ: меняйте здесь на слова из вашего учебника ===
+// emoji — картинка, en — слово, ru — перевод
+var WORDS = [
+  { emoji:'🐷', en:'pig',   ru:'свинья' },
+  { emoji:'🐟', en:'fish',  ru:'рыба' },
+  { emoji:'🥛', en:'milk',  ru:'молоко' },
+  { emoji:'6️⃣', en:'six',   ru:'шесть' },
+  { emoji:'🚢', en:'ship',  ru:'корабль' },
+  { emoji:'👑', en:'king',  ru:'король' },
+  { emoji:'🐤', en:'chick', ru:'цыплёнок' },
+  { emoji:'⛰️', en:'hill',  ru:'холм' }
+];
+
+var audioCtx = null;
+function beep() {
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  var o = audioCtx.createOscillator();
+  var g = audioCtx.createGain();
+  o.connect(g); g.connect(audioCtx.destination);
+  o.frequency.value = 880; o.type = 'sine';
+  g.gain.setValueAtTime(0.15, audioCtx.currentTime);
+  o.start();
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+  o.stop(audioCtx.currentTime + 0.2);
+}
+
+function speak(text) {
+  // внутри MAV-store есть мост MAVTTS — голос играет сам Android
+  if (window.MAVTTS && window.MAVTTS.postMessage) {
+    window.MAVTTS.postMessage(text);
+    return;
+  }
+  // в обычном браузере — встроенный синтез речи
+  if (window.speechSynthesis) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.pitch = 1.3; u.rate = 0.8;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }
+}
+
+// --- Слово-карточки ---
+var grid = document.getElementById('grid');
+WORDS.forEach(function(w) {
+  var d = document.createElement('div');
+  d.className = 'word';
+  d.innerHTML = '<div class="em">' + w.emoji + '</div>' +
+                '<div class="en">' + w.en + '</div>' +
+                '<div class="ru">' + w.ru + '</div>';
+  d.addEventListener('pointerdown', function() {
+    beep();
+    speak(w.en);
+  });
+  grid.appendChild(d);
+});
+
+// --- Слушай и выбери ---
+var optsBox = document.getElementById('opts');
+var scoreBox = document.getElementById('score');
+var target = null, score = 0;
+
+function newRound() {
+  // случайное слово-ответ и два отвлекающих
+  var idx = WORDS.map(function(_, i) { return i; });
+  for (var i = idx.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+  }
+  target = WORDS[idx[0]];
+  var three = [WORDS[idx[0]], WORDS[idx[1]], WORDS[idx[2]]];
+  for (var i2 = two_ = two = 0; i2 < 0; i2++) {} // no-op
+  // перемешать три варианта
+  three.sort(function() { return Math.random() - 0.5; });
+  optsBox.innerHTML = '';
+  three.forEach(function(w) {
+    var b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = w.emoji;
+    b.addEventListener('pointerdown', function() {
+      if (w.en === target.en) {
+        score++;
+        scoreBox.textContent = 'Правильно: ' + score + ' ✓';
+        beep();
+        setTimeout(function() {
+          scoreBox.textContent = 'Правильно: ' + score;
+          newRound();
+        }, 700);
+      } else {
+        scoreBox.textContent = 'Это ' + target.en + ' — попробуй ещё!';
+      }
+    });
+    optsBox.appendChild(b);
+  });
+  setTimeout(function() { speak(target.en); }, 400);
+}
+
+document.getElementById('repeat').addEventListener('pointerdown', function() {
+  if (target) speak(target.en);
+});
+
+newRound();
+</script>
+</body>
+</html>
