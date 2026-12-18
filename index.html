@@ -5,39 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAV-store</title>
 <style>
-  body { margin:0; background:#1A1028; color:#fff; font-family:sans-serif; }
-  .banner { display:block; background:#FFC93C; color:#1A1028; text-align:center;
-            padding:14px; font-weight:bold; font-size:18px; text-decoration:none; }
-  h1 { text-align:center; color:#B98CFF; margin:18px 0 10px; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px;
-          padding:12px; max-width:600px; margin:0 auto; }
-  .card { background:#2B1B4A; border-radius:14px; padding:16px;
-          text-decoration:none; color:#fff; display:block; }
-  .card h2 { margin:0 0 6px; font-size:18px; }
-  .card p { margin:0; font-size:13px; color:#C9B6E8; }
+  body { margin:0; background:#1A1028; color:#fff; font-family:sans-serif;
+         display:flex; flex-direction:column; align-items:center; }
+  h1 { color:#B98CFF; margin:24px 0 4px; }
+  .sub { color:#C9B6E8; margin:0 0 16px; font-size:14px; }
+  .banner { background:#FFC83D; color:#1A1028; font-weight:bold;
+            padding:14px 24px; border-radius:14px; margin:8px 0 20px;
+            text-decoration:none; display:inline-block; }
+  .banner:active { background:#FFD970; }
+  .grid { display:grid; grid-template-columns:repeat(2, 140px); gap:14px;
+          padding:8px 12px 32px; }
+  .card { background:#2B1B4A; border-radius:16px; padding:18px 10px;
+          text-align:center; text-decoration:none; color:#fff; }
+  .card:active { background:#5B2E91; }
+  .card .ico { font-size:40px; }
+  .card .name { margin-top:8px; font-weight:bold; }
+  .card .desc { margin-top:4px; font-size:12px; color:#C9B6E8; }
 </style>
 </head>
 <body>
-  <a class="banner" href="mav-store.apk">⬇ Скачать MAV-store (APK)</a>
   <h1>MAV-store</h1>
-  <div class="grid" id="grid"></div>
-  <script>
-    fetch('catalog.json')
-      .then(r => r.json())
-      .then(list => {
-        const grid = document.getElementById('grid');
-        list.forEach(app => {
-          const a = document.createElement('a');
-          a.className = 'card';
-          a.href = app.url;
-          const h = document.createElement('h2');
-          h.textContent = app.name;
-          const p = document.createElement('p');
-          p.textContent = app.description || '';
-          a.appendChild(h); a.appendChild(p);
-          grid.appendChild(a);
-        });
-      });
-  </script>
+  <p class="sub">Игры и приложения от вашего учителя</p>
+  <a class="banner" href="mav-store.apk" download>⬇ Скачать MAV-store (APK)</a>
+  <div class="grid">
+    <a class="card" href="bubva.html?v=2">
+      <div class="ico">🔤</div>
+      <div class="name">Буквы</div>
+      <div class="desc">Нажми на букву — услышишь её звук</div>
+    </a>
+  </div>
 </body>
 </html>
