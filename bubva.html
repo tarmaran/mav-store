@@ -23,12 +23,6 @@
   <div class="grid" id="grid"></div>
 <script>
 var letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-var names = {
-  A:'ei', B:'bee', C:'see', D:'dee', E:'ee', F:'ef', G:'gee', H:'eich',
-  I:'ai', J:'jay', K:'kay', L:'el', M:'em', N:'en', O:'oh', P:'pee',
-  Q:'cue', R:'ar', S:'ess', T:'tee', U:'you', V:'vee', W:'double you',
-  X:'ex', Y:'why', Z:'zed'
-};
 
 var audioCtx = null;
 function beep() {
@@ -65,7 +59,7 @@ letters.forEach(function(L) {
   d.textContent = L;
   d.addEventListener('pointerdown', function() {
     beep();
-    speak(names[L]);
+    speak(L);
   });
   grid.appendChild(d);
 });
