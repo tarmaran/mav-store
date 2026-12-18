@@ -59,7 +59,7 @@ letters.forEach(function(L) {
   d.textContent = L;
   d.addEventListener('pointerdown', function() {
     beep();
-    speak(L);
+    speak(L);   // передаём саму букву — синтезатор сам знает «эйч», «ай», «зед»
   });
   grid.appendChild(d);
 });
