@@ -84,13 +84,30 @@ h1 { color: #1668c1; font-size: 2em; margin: 0 0 6px; }
 
   function speak(text) {
     if (!window.speechSynthesis) return;
-    speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-GB';
-    var v = pick(); if (v) u.voice = v;
-    u.rate = 0.85;
-    speechSynthesis.speak(u);
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.85;
+      u.volume = 1;
+      var v = pick();
+      if (v) u.voice = v;
+      speechSynthesis.resume();
+      speechSynthesis.speak(u);
+    } catch (e) {}
   }
+
+  var warmed = false;
+  function warm() {
+    if (warmed || !window.speechSynthesis) return;
+    warmed = true;
+    try {
+      var u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  document.addEventListener('touchstart', warm, { once: true });
+  document.addEventListener('click', warm, { once: true });
 
   var card = document.getElementById('card');
   var tabs = document.querySelectorAll('.tab-btn');
