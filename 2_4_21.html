@@ -24,9 +24,8 @@
   .search { width:100%; box-sizing:border-box; border:1px solid #B9CBE0;
             border-radius:10px; padding:12px 14px; font-size:16px;
             color:#333; margin-bottom:4px; }
-  .row { display:grid; grid-template-columns:60px 90px 90px 1fr 44px; gap:8px;
+  .row { display:grid; grid-template-columns:90px 90px 1fr 44px; gap:8px;
          align-items:center; border-bottom:1px solid #ECEFF3; padding:12px 4px; }
-  .row .le { font-size:24px; font-weight:bold; color:#1B6CB5; text-align:center; }
   .row .en { font-size:17px; font-weight:bold; color:#222; }
   .row .tr { color:#8E44AD; font-size:15px; }
   .row .ru { color:#444; font-size:15px; }
@@ -35,7 +34,6 @@
   .spk:active { background:#FFC14D; }
   .center { text-align:center; }
   .enbig { font-size:38px; font-weight:bold; color:#1B5E9E; }
-  .lebig { font-size:26px; color:#1B6CB5; font-weight:bold; }
   .trbig { font-size:18px; color:#8E44AD; margin-top:4px; }
   .rubig { font-size:17px; color:#333; margin-top:10px; line-height:1.45; }
   .btnrow { display:flex; gap:10px; justify-content:center; margin-top:18px; }
@@ -64,13 +62,13 @@
 <div class="card" id="card"></div>
 
 <script>
-// ==== СЛОВА: [буква, английский, транскрипция, перевод] ====
+// ==== СЛОВА: [английский, транскрипция, перевод] ====
 var WORDS = [
-["pen","pen","пэн","ручка"],
-["book","book","бук","книга"],
-["pencil","pencil","пэ́нсил","карандаш"],
-["workbook","workbook","уё́кбук","рабочая тетрадь"]
-].map(function(w){ return { le:w[0], en:w[1], tr:w[2], ru:w[3], say:w[1] }; });
+["pen","пэн","ручка"],
+["book","бук","книга"],
+["pencil","пэ́нсил","карандаш"],
+["workbook","уё́кбук","рабочая тетрадь"]
+].map(function(w){ return { en:w[0], tr:w[1], ru:w[2], say:w[0] }; });
 
 var N_QUEST = 10; // вопросов в одной сессии
 
@@ -176,7 +174,6 @@ function drawList() {
   document.getElementById('list').innerHTML =
     list.map(function(w) {
       return '<div class="row">' +
-        '<div class="le">' + w.le + '</div>' +
         '<div class="en">' + w.en + '</div>' +
         '<div class="tr">/' + w.tr + '/</div>' +
         '<div class="ru">' + w.ru + '</div>' +
