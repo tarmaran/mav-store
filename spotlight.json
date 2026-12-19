@@ -3,7 +3,8 @@
     {
       "name": "2 класс",
       "trainers": [
-        { "file": "2_1_6.html", "v": 1, "module": "My Letters!", "ex": 1, "page": 6, "words": 8 }
+        { "file": "2_1_6.html", "v": 1, "module": "My Letters!", "ex": 1, "page": 6, "words": 8 },
+        { "file": "2_1_8.html", "v": 1, "module": "My Letters!", "ex": 1, "page": 8, "words": 9 }
       ]
     }
   ]
