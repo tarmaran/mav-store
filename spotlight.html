@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotlight — тренажёры</title>
+<style>
+  body { margin:0; background:#1A1028; color:#fff; font-family:sans-serif;
+         display:flex; flex-direction:column; align-items:center; min-height:100vh; }
+  h1 { color:#B98CFF; margin:24px 0 4px; font-size:26px; }
+  .sub { color:#C9B6E8; margin:0 0 20px; font-size:13px; }
+  .cls { width:calc(100% - 24px); max-width:560px; background:#2B1B4A;
+         border:none; border-radius:16px; padding:20px; color:#fff;
+         font-size:20px; font-weight:bold; margin-bottom:12px;
+         text-align:left; cursor:pointer; }
+  .cls:active { background:#5B2E91; }
+  .cls small { display:block; font-weight:normal; font-size:13px;
+               color:#C9B6E8; margin-top:4px; }
+  .item { width:calc(100% - 24px); max-width:560px; background:#2B1B4A;
+          border-radius:16px; padding:14px 16px; margin-bottom:10px;
+          text-decoration:none; color:#fff; display:block; box-sizing:border-box; }
+  .item:active { background:#5B2E91; }
+  .item .nm { font-weight:bold; font-size:17px; }
+  .item .ds { font-size:13px; color:#C9B6E8; margin-top:4px; }
+  .item .go { color:#FFC83D; font-weight:bold; }
+  .back { background:#4A2E73; border:none; color:#fff; font-size:15px;
+          padding:10px 20px; border-radius:12px; margin-bottom:16px; }
+  .err { color:#FFB3B3; font-size:14px; margin-top:20px; text-align:center;
+         padding:0 16px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+var BASE = 'https://tarmaran.github.io/mav-store/';
+var DATA = null;
+
+function showClasses() {
+  var html = '<h1>Spotlight</h1><p class="sub">Выбери класс</p>';
+  if (!DATA || !DATA.classes || !DATA.classes.length) {
+    html += '<p class="err">Список пока пуст.</p>';
+  } else {
+    html += DATA.classes.map(function(c, i) {
+      return '<button class="cls" onclick="showClass(' + i + ')">' + c.name +
+        '<small>тренажёров: ' + c.trainers.length + '</small></button>';
+    }).join('');
+  }
+  document.getElementById('app').innerHTML = html;
+}
+
+function showClass(i) {
+  var c = DATA.classes[i];
+  var html = '<button class="back" onclick="showClasses()">← Классы</button>' +
+    '<h1>' + c.name + '</h1><p class="sub">Выбери тренажёр</p>';
+  html += c.trainers.map(function(t, j) {
+    var ds = [];
+    if (t.ex) ds.push('упр. ' + t.ex);
+    if (t.page) ds.push('стр. ' + t.page);
+    if (t.words) ds.push(t.words + ' слов');
+    return '<a class="item" href="' + BASE + t.file + '?v=' + (t.v || 1) + '">' +
+      '<div class="nm">' + t.module + '</div>' +
+      '<div class="ds">' + ds.join(' · ') + '</div>' +
+      '<div class="go">Открыть →</div></a>';
+  }).join('');
+  document.getElementById('app').innerHTML = html;
+}
+
+fetch(BASE + 'spotlight.json?v=' + Date.now())
+  .then(function(r) { return r.json(); })
+  .then(function(d) { DATA = d; showClasses(); })
+  .catch(function() {
+    document.getElementById('app').innerHTML =
+      '<h1>Spotlight</h1><p class="err">Не удалось загрузить список.<br>' +
+      'Проверь интернет и попробуй ещё раз.</p>' +
+      '<button class="back" onclick="location.reload()">Повторить</button>';
+  });
+</script>
+</body>
+</html>
