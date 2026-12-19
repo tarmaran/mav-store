@@ -40,6 +40,7 @@ h1 { color: #1668c1; font-size: 2em; margin: 0 0 6px; }
 .fb { margin-top: 14px; font-size: 1.05em; font-weight: 600; }
 .fb.ok { color: #2e7d32; }
 .fb.bad { color: #c0392b; }
+.warn { color: #c0392b; font-size: .9em; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -73,41 +74,28 @@ h1 { color: #1668c1; font-size: 2em; margin: 0 0 6px; }
     return a;
   }
 
-  function pick() {
-    if (!window.speechSynthesis) return null;
-    var vs = speechSynthesis.getVoices();
-    var en = vs.filter(function(v) { return /^en(-|_)GB/i.test(v.lang); });
-    var f = en.filter(function(v) { return /female|zira|hazel|libby|sonia/i.test(v.name); });
-    return f[0] || en[0] || null;
-  }
-  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = pick;
+  var hasTts = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
 
   function speak(text) {
-    if (!window.speechSynthesis) return;
+    if (!hasTts) {
+      if (document.getElementById('nowarn')) return;
+      var w = document.createElement('div');
+      w.className = 'warn';
+      w.id = 'nowarn';
+      w.textContent = 'Этот браузер не умеет озвучивать текст. Откройте страницу в Chrome.';
+      document.querySelector('.card').appendChild(w);
+      return;
+    }
     try {
+      speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-GB';
-      u.rate = 0.85;
+      u.rate = 0.9;
       u.volume = 1;
-      var v = pick();
-      if (v) u.voice = v;
       speechSynthesis.resume();
       speechSynthesis.speak(u);
     } catch (e) {}
   }
-
-  var warmed = false;
-  function warm() {
-    if (warmed || !window.speechSynthesis) return;
-    warmed = true;
-    try {
-      var u = new SpeechSynthesisUtterance(' ');
-      u.volume = 0;
-      speechSynthesis.speak(u);
-    } catch (e) {}
-  }
-  document.addEventListener('touchstart', warm, { once: true });
-  document.addEventListener('click', warm, { once: true });
 
   var card = document.getElementById('card');
   var tabs = document.querySelectorAll('.tab-btn');
