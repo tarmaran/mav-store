@@ -3,10 +3,7 @@
     {
       "name": "2 класс",
       "trainers": [
-        { "file": "2_1_6.html", "v": 1, "module": "My Letters!", "ex": 1, "page": 6, "words": 8 },
-        { "file": "semya.html", "v": 1, "module": "My Family!", "ex": 0, "page": 0, "words": 18 },
-        { "file": "zhivotnye.html", "v": 1, "module": "My Animals!", "ex": 0, "page": 0, "words": 26 },
-        { "file": "eda.html", "v": 1, "module": "My Favourite Food", "ex": 0, "page": 0, "words": 22 }
+        { "file": "2_1_6.html", "v": 1, "module": "My Letters!", "ex": 1, "page": 6, "words": 8 }
       ]
     }
   ]
