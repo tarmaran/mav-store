@@ -21,8 +21,8 @@
         { "file": "2_1_52.html", "v": 1, "module": "Module 2", "ex": 1, "page": 52, "words": 5 },
         { "file": "2_1_57.html", "v": 2, "module": "Module 2", "ex": 1, "page": 57, "words": 9 },
         { "file": "2_3_63.html", "v": 1, "module": "Module 2", "ex": 3, "page": 63, "words": 4 },
-        { "file": "2_4_64.html", "v": 1, "module": "Module 2", "ex": 4, "page": 64, "words": 3 }
-        {"file":"game_2class_lexika.html","v":1,"module":2,"ex":"игра","page":0,"words":94},
+        { "file": "2_4_64.html", "v": 1, "module": "Module 2", "ex": 4, "page": 64, "words": 3 },
+        { "file": "game_2class_lexika.html", "v": 1, "module": "Module 2", "ex": "игра", "page": 0, "words": 103 }
       ]
     }
   ]
