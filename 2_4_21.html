@@ -30,7 +30,6 @@
   .row .en { font-size:17px; font-weight:bold; color:#222; }
   .row .tr { color:#8E44AD; font-size:15px; }
   .row .ru { color:#444; font-size:15px; }
-  .row .ru .phr { color:#1B6CB5; font-size:13px; }
   .spk { width:44px; height:44px; border-radius:50%; border:none;
          background:#F5A623; font-size:20px; flex-shrink:0; }
   .spk:active { background:#FFC14D; }
@@ -59,25 +58,22 @@
 </head>
 <body>
 <h1>Школьные принадлежности</h1>
-<p class="sub">2 класс · Spotlight · упр. 4, стр. 21 · This is my ... · 4 слова</p>
-<div class="note">Говорим так: «This is my pen» — зис из май пэн. Оо читается как [у]: book — бук.</div>
+<p class="sub">2 класс · Spotlight · упр. 4, стр. 21 · 4 слова</p>
+<div class="note">Оо читается как [у]: book — бук, workbook — уё́кбук.</div>
 <div class="tabs" id="tabs"></div>
 <div class="card" id="card"></div>
 
 <script>
 // ==== СЛОВА: [буква, английский, транскрипция, перевод] ====
-// say — только слово (для упражнений), sayFull — фраза целиком (только «Учить слова»)
 var WORDS = [
 ["pen","pen","пэн","ручка"],
 ["book","book","бук","книга"],
 ["pencil","pencil","пэ́нсил","карандаш"],
 ["workbook","workbook","уё́кбук","рабочая тетрадь"]
-].map(function(w){ return { le:w[0], en:w[1], tr:w[2], ru:w[3],
-  say:w[1], sayFull:"This is my " + w[1] }; });
+].map(function(w){ return { le:w[0], en:w[1], tr:w[2], ru:w[3], say:w[1] }; });
 
 var N_QUEST = 10; // вопросов в одной сессии
 
-var lastSpeak = 0;
 function speak(text) {
   if (!text) return;
   if (window.MAVTTS && window.MAVTTS.postMessage) {
@@ -153,14 +149,14 @@ function home() {
     'В каждой сессии ' + N_QUEST + ' вопросов.</p></div>';
 }
 
-// ===== УЧИТЬ СЛОВА (здесь — фраза «This is my ...») =====
+// ===== УЧИТЬ СЛОВА =====
 var searchQ = '';
 function study() {
   curTab = 0; drawTabs();
   var card = document.getElementById('card');
   if (!document.getElementById('q')) {
     card.innerHTML =
-      '<p class="hint">Нажми на 🔊 — услышишь «This is my ...».<br>Поиск по списку:</p>' +
+      '<p class="hint">Нажми на 🔊, чтобы услышать слово.<br>Поиск по списку:</p>' +
       '<input class="search" id="q" placeholder="Введите слово или перевод...">' +
       '<div id="list"></div>';
     document.getElementById('q').addEventListener('input', function() {
@@ -183,13 +179,13 @@ function drawList() {
         '<div class="le">' + w.le + '</div>' +
         '<div class="en">' + w.en + '</div>' +
         '<div class="tr">/' + w.tr + '/</div>' +
-        '<div class="ru">' + w.ru + '<br><span class="phr">This is my ' + w.en + '</span></div>' +
+        '<div class="ru">' + w.ru + '</div>' +
         '<button class="spk" onclick="speak(WORDS[' + WORDS.indexOf(w) +
-        '].sayFull)">🔊</button></div>';
+        '].say)">🔊</button></div>';
     }).join('') || '<p class="hint">Ничего не найдено</p>';
 }
 
-// ===== СЛОВО → ПЕРЕВОД и ПЕРЕВОД → СЛОВО (озвучка — только слово) =====
+// ===== СЛОВО → ПЕРЕВОД и ПЕРЕВОД → СЛОВО =====
 var q = null;
 function quizEnRu() { startChoice('en', 'quizEnRu'); }
 function quizRuEn() { startChoice('ru', 'quizRuEn'); }
@@ -251,7 +247,7 @@ function nextChoice() {
   drawChoice();
 }
 
-// ===== АУДИРОВАНИЕ (озвучка — только слово) =====
+// ===== АУДИРОВАНИЕ =====
 function quizAudio() {
   curTab = 3; drawTabs();
   q = { restart: 'quizAudio',
@@ -290,7 +286,7 @@ function nextAudio() {
   drawAudio();
 }
 
-// ===== ВПИШИ СЛОВО (озвучка — только слово) =====
+// ===== ВПИШИ СЛОВО =====
 function quizType() {
   curTab = 4; drawTabs();
   q = { restart: 'quizType',
