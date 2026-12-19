@@ -247,8 +247,10 @@ var searchQ = '';
 function study() {
   curTab = 0; drawTabs();
   var card = document.getElementById('card');
-  if (!card.dataset.searchOn) {
-    // поле поиска создаём ОДИН раз — клавиатура не сворачивается при вводе
+  if (!document.getElementById('q')) {
+    // поле поиска создаём, только если его нет на экране:
+    // фокус не слетает, клавиатура не сворачивается,
+    // а вкладка «Учить слова» работает после любых переключений
     card.innerHTML =
       '<p class="hint">Нажми на 🔊, чтобы услышать слово.<br>Поиск по списку:</p>' +
       '<input class="search" id="q" placeholder="Введите слово или перевод...">' +
@@ -259,7 +261,6 @@ function study() {
       this.focus();
       this.setSelectionRange(this.value.length, this.value.length);
     });
-    card.dataset.searchOn = '1';
   }
   drawList();
 }
