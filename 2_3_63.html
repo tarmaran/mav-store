@@ -5,43 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spotlight 2 — стр. 63, упр. 3</title>
 <style>
-  body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; color: #222; }
-  h1 { color: #1a7ac0; font-size: 1.5em; margin-bottom: 4px; }
-  .meta { color: #666; font-size: 0.95em; margin-top: 0; }
-  .words li { margin: 12px 0; font-size: 1.2em; }
-  .say { background: none; border: none; cursor: pointer; font-size: 1.1em; }
-  .section { margin-top: 24px; }
-  .section h2 { font-size: 1.1em; }
-  .q { margin: 16px 0; padding: 10px; border: 1px solid #d0e3f2; border-radius: 8px; }
-  .opt { display: inline-block; border: 1px solid #b9d7ee; border-radius: 6px; padding: 4px 12px; margin: 4px 6px 0 0; cursor: pointer; background: #fff; font-size: 1em; }
-  .opt.ok { background: #c9e9c9; border-color: #5aa85a; }
-  .opt.bad { background: #f5c9c9; border-color: #c05a5a; }
-  .letterbox { font-size: 1.4em; letter-spacing: 6px; margin: 6px 0; min-height: 1.2em; }
-  .letters span { display: inline-block; border: 1px solid #b9d7ee; border-radius: 6px; padding: 4px 8px; margin: 3px; cursor: pointer; background: #fff; font-size: 1.2em; }
-  .feedback { margin-top: 6px; font-size: 0.95em; }
-  .note { background: #fff8c5; border: 1px solid #e0d07a; border-radius: 8px; padding: 12px 16px; margin-top: 24px; font-size: 0.98em; line-height: 1.55; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px 16px; background: #eaf2fb; font-family: 'Segoe UI', Arial, sans-serif; color: #222; }
+.wrap { max-width: 760px; margin: 0 auto; text-align: center; }
+h1 { color: #1668c1; font-size: 2em; margin: 0 0 6px; }
+.meta { color: #8a94a6; font-size: .95em; margin: 0 0 16px; }
+.note { display: inline-block; background: #fdf6cf; color: #9a7b2d; border-radius: 12px; padding: 10px 22px; font-size: .85em; line-height: 1.6; margin-bottom: 18px; }
+.tabs { margin-bottom: 16px; }
+.tab-btn { background: #d7e8fb; color: #1a5fb4; border: none; border-radius: 999px; padding: 10px 22px; margin: 0 4px 8px; font-size: 1em; font-weight: 600; cursor: pointer; }
+.tab-btn.active { background: #1668c1; color: #fff; }
+.card { background: #fff; border-radius: 16px; box-shadow: 0 2px 10px rgba(30,60,120,.08); padding: 26px 28px; min-height: 140px; }
+.hint { color: #8a94a6; font-size: .95em; line-height: 1.6; margin: 0 0 14px; }
+.search { width: 100%; padding: 12px 16px; border: 1px solid #dfe6ef; border-radius: 10px; font-size: 1em; margin-bottom: 6px; outline: none; }
+.rows { text-align: left; }
+.row { display: flex; align-items: center; gap: 12px; padding: 14px 4px; border-bottom: 1px solid #eef2f7; }
+.row:last-child { border-bottom: none; }
+.row .w { flex: 1; font-weight: 700; color: #1a3b6b; font-size: 1.1em; }
+.row .tr { flex: 1; color: #9b59b6; }
+.row .ru { flex: 1; color: #333; }
+.say { background: none; border: none; cursor: pointer; padding: 4px; font-size: 1.15em; }
+.say.circle { width: 44px; height: 44px; border-radius: 50%; background: #f5a623; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1em; }
+.say.big { width: 64px; height: 64px; border-radius: 50%; background: #f5a623; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; font-size: 1.4em; }
+.prompt { color: #8a94a6; margin: 0 0 6px; }
+.qword { font-size: 2.2em; font-weight: 700; color: #1668c1; margin: 2px 0 4px; }
+.qtr { color: #9b59b6; margin-bottom: 16px; }
+.qru { font-size: 1.4em; margin: 2px 0 16px; color: #333; }
+.opts { display: flex; flex-direction: column; gap: 12px; max-width: 560px; margin: 0 auto; }
+.opt { background: #d7e8fb; color: #1a5fb4; font-weight: 600; padding: 14px; border-radius: 10px; cursor: pointer; font-size: 1.05em; }
+.opt.ok { background: #cdeccb; color: #2e7d32; }
+.opt.bad { background: #f9d7d7; color: #c0392b; }
+.score { color: #e6a817; font-weight: 600; margin-top: 18px; }
+.inp { font-size: 1.3em; padding: 12px 16px; border: 2px solid #222; border-radius: 10px; text-align: center; width: 280px; outline: none; display: block; margin: 16px auto 0; }
+.btn-check { background: #1668c1; color: #fff; border: none; border-radius: 10px; padding: 12px 28px; font-size: 1.05em; cursor: pointer; margin-top: 16px; font-weight: 600; }
+.fb { margin-top: 14px; font-size: 1.05em; font-weight: 600; }
+.fb.ok { color: #2e7d32; }
+.fb.bad { color: #c0392b; }
 </style>
 </head>
 <body>
-<h1>The Town Mouse and the Country Mouse!</h1>
+<div class="wrap">
+<h1>Module 2</h1>
 <p class="meta">2 класс · Spotlight · упр. 3, стр. 63 · 4 слова</p>
-<div id="content"></div>
 <div class="note">ea = и: (долгое): meat — ми:т. ch = ч (не «к»!): cheese — чи:з. ea = э — исключение: bread — брэд. o = а (краткое): honey — ха́ни. y на конце после согласной = и: honey — ха́ни.</div>
+<div class="tabs">
+<button class="tab-btn active" data-tab="learn">Учить слова</button>
+<button class="tab-btn" data-tab="w2r">Слово → перевод</button>
+<button class="tab-btn" data-tab="r2w">Перевод → слово</button>
+<button class="tab-btn" data-tab="audio">Аудирование</button>
+<button class="tab-btn" data-tab="spell">Впиши слово</button>
+</div>
+<div class="card" id="card"></div>
+</div>
 <script>
 (function() {
   var WORDS = [
-    {w: 'bread', tr: 'брэд', ru: 'хлеб', wrong: ['молоко', 'сыр', 'мёд']},
-    {w: 'cheese', tr: 'чи:з', ru: 'сыр', wrong: ['хлеб', 'мясо', 'мёд']},
-    {w: 'honey', tr: 'ха́ни', ru: 'мёд', wrong: ['хлеб', 'сыр', 'мясо']},
-    {w: 'meat', tr: 'ми:т', ru: 'мясо', wrong: ['сыр', 'хлеб', 'мёд']}
+    { w: 'bread',  tr: 'брэд', ru: 'хлеб' },
+    { w: 'cheese', tr: 'чи:з', ru: 'сыр' },
+    { w: 'honey',  tr: 'ха́ни', ru: 'мёд' },
+    { w: 'meat',   tr: 'ми:т', ru: 'мясо' }
   ];
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
 
   function pick() {
     if (!window.speechSynthesis) return null;
     var vs = speechSynthesis.getVoices();
     var en = vs.filter(function(v) { return /^en(-|_)GB/i.test(v.lang); });
-    var female = en.filter(function(v) { return /female|zira|hazel|libby|sonia/i.test(v.name); });
-    return female[0] || en[0] || null;
+    var f = en.filter(function(v) { return /female|zira|hazel|libby|sonia/i.test(v.name); });
+    return f[0] || en[0] || null;
   }
   if (window.speechSynthesis) speechSynthesis.onvoiceschanged = pick;
 
@@ -55,95 +92,158 @@
     speechSynthesis.speak(u);
   }
 
-  var c = document.getElementById('content');
+  var card = document.getElementById('card');
+  var tabs = document.querySelectorAll('.tab-btn');
+  var session = null;
+  var locked = false;
 
-  var hLearn = document.createElement('h2');
-  hLearn.textContent = 'Слова';
-  c.appendChild(hLearn);
-  var ol = document.createElement('ol');
-  ol.className = 'words';
-  WORDS.forEach(function(item) {
-    var li = document.createElement('li');
-    li.innerHTML = '<b>' + item.w + '</b> — /' + item.tr + '/ — ' + item.ru +
-      ' <button class="say" data-say="' + item.w + '">&#128266;</button>';
-    ol.appendChild(li);
-  });
-  c.appendChild(ol);
+  function idle() {
+    card.innerHTML = '<p class="hint">Выбери упражнение на вкладках выше.<br>В каждой сессии 10 вопросов.</p>';
+  }
 
-  var hQuiz = document.createElement('h2');
-  hQuiz.textContent = 'Закрепление: выбери перевод';
-  var quizSec = document.createElement('div');
-  quizSec.className = 'section';
-  quizSec.appendChild(hQuiz);
-  WORDS.forEach(function(item) {
-    var opts = item.wrong.concat([item.ru]);
-    opts.sort(function() { return Math.random() - 0.5; });
-    var box = document.createElement('div');
-    box.className = 'q';
-    var head = document.createElement('div');
-    head.innerHTML = '<b>' + item.w + '</b> — <button class="say" data-say="' + item.w + '">&#128266;</button>';
-    box.appendChild(head);
-    opts.forEach(function(o) {
-      var s = document.createElement('span');
-      s.className = 'opt';
-      s.textContent = o;
-      s.addEventListener('click', function() {
-        if (s.classList.contains('ok') || s.classList.contains('bad')) return;
-        if (o === item.ru) { s.classList.add('ok'); }
-        else { s.classList.add('bad'); }
-      });
-      box.appendChild(s);
+  function renderLearn() {
+    card.innerHTML = '<p class="hint">Нажми на 🔊, чтобы услышать слово.<br>Поиск по списку:</p>' +
+      '<input class="search" id="search" placeholder="Введите слово или перевод…">' +
+      '<div class="rows" id="rows"></div>';
+    drawRows('');
+    document.getElementById('search').addEventListener('input', function() {
+      drawRows(this.value.trim().toLowerCase());
     });
-    quizSec.appendChild(box);
-  });
-  c.appendChild(quizSec);
+  }
 
-  var hBuild = document.createElement('h2');
-  hBuild.textContent = 'Закрепление: собери слово';
-  var buildSec = document.createElement('div');
-  buildSec.className = 'section';
-  buildSec.appendChild(hBuild);
-  WORDS.forEach(function(item) {
-    var box = document.createElement('div');
-    box.className = 'q';
-    var ru = document.createElement('div');
-    ru.textContent = item.ru + ' (' + item.tr + ')';
-    box.appendChild(ru);
-    var slots = document.createElement('div');
-    slots.className = 'letterbox';
-    var fb = document.createElement('div');
-    fb.className = 'feedback';
-    var letters = item.w.split('');
-    letters.sort(function() { return Math.random() - 0.5; });
-    var typed = [];
-    letters.forEach(function(ch) {
-      var s = document.createElement('span');
-      s.textContent = ch;
-      s.addEventListener('click', function() {
-        typed.push(ch);
-        slots.textContent = typed.join(' ');
-        if (typed.length === item.w.length) {
-          if (typed.join('') === item.w) {
-            fb.innerHTML = 'Верно! <button class="say" data-say="' + item.w + '">&#128266;</button>';
-            speak(item.w);
-          } else {
-            fb.textContent = 'Не то слово, попробуй ещё раз.';
-          }
-          typed = [];
+  function drawRows(q) {
+    var box = document.getElementById('rows');
+    var html = '';
+    WORDS.forEach(function(it) {
+      if (q && it.w.toLowerCase().indexOf(q) < 0 && it.ru.toLowerCase().indexOf(q) < 0) return;
+      html += '<div class="row"><span class="w">' + it.w + '</span>' +
+        '<span class="tr">/' + it.tr + '/</span><span class="ru">' + it.ru + '</span>' +
+        '<button class="say circle" data-say="' + it.w + '">🔊</button></div>';
+    });
+    box.innerHTML = html;
+  }
+
+  function startSession(type) {
+    var order = [];
+    for (var i = 0; i < 10; i++) order.push(Math.floor(Math.random() * WORDS.length));
+    session = { type: type, order: order, n: 0, score: 0 };
+    renderQ();
+  }
+
+  function nextAfter(ms) {
+    locked = true;
+    setTimeout(function() { locked = false; session.n++; renderQ(); }, ms);
+  }
+
+  function finish() {
+    card.innerHTML = '<p class="qword">Сессия завершена</p>' +
+      '<p class="prompt">Верных ответов: ' + session.score + ' из 10.</p>' +
+      '<button class="tab-btn" id="again">Пройти ещё раз</button>';
+    document.getElementById('again').onclick = function() { startSession(session.type); };
+  }
+
+  function optionsHtml(correct, others) {
+    return '<div class="opts">' + shuffle([correct].concat(others)).map(function(o) {
+      return '<div class="opt" data-ok="' + (o === correct ? '1' : '0') + '">' + o + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function renderQ() {
+    if (session.n >= session.order.length) { finish(); return; }
+    var it = WORDS[session.order[session.n]];
+    var others;
+    var html = '';
+
+    if (session.type === 'w2r') {
+      html += '<button class="say big" data-say="' + it.w + '">🔊</button>' +
+        '<p class="prompt">Как переводится?</p>' +
+        '<div class="qword">' + it.w + '</div>' +
+        '<div class="qtr">/' + it.tr + '/</div>';
+      others = WORDS.filter(function(x) { return x !== it; }).map(function(x) { return x.ru; });
+      html += optionsHtml(it.ru, others);
+
+    } else if (session.type === 'r2w') {
+      html += '<button class="say big" data-say="' + it.w + '">🔊</button>' +
+        '<p class="prompt">Как это по-английски?</p>' +
+        '<div class="qru">' + it.ru + '</div>';
+      others = WORDS.filter(function(x) { return x !== it; }).map(function(x) { return x.w; });
+      html += optionsHtml(it.w, others);
+
+    } else if (session.type === 'audio') {
+      html += '<p class="prompt">Слушай и выбери слово</p>' +
+        '<button class="say big" data-say="' + it.w + '">🔊</button>';
+      others = WORDS.filter(function(x) { return x !== it; }).map(function(x) { return x.w; });
+      html += optionsHtml(it.w, others);
+
+    } else {
+      html += '<p class="prompt">Слушай и напиши по-английски</p>' +
+        '<button class="say big" data-say="' + it.w + '">🔊</button>' +
+        '<input class="inp" id="inp" autocomplete="off">' +
+        '<button class="btn-check" id="check">Проверить</button>' +
+        '<div class="fb" id="fb"></div>';
+    }
+    html += '<p class="score">Правильно: ' + session.score + ' из ' + session.order.length + '</p>';
+    card.innerHTML = html;
+
+    if (session.type === 'audio' || session.type === 'spell') speak(it.w);
+
+    if (session.type === 'spell') {
+      var inp = document.getElementById('inp');
+      inp.focus();
+      function check() {
+        if (locked) return;
+        var fb = document.getElementById('fb');
+        if (inp.value.trim().toLowerCase() === it.w) {
+          session.score++;
+          fb.textContent = 'Верно!';
+          fb.className = 'fb ok';
+          nextAfter(800);
+        } else {
+          fb.textContent = 'Правильно: ' + it.w;
+          fb.className = 'fb bad';
+          speak(it.w);
+          nextAfter(1500);
         }
+      }
+      document.getElementById('check').onclick = check;
+      inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') check(); });
+    } else {
+      card.querySelectorAll('.opt').forEach(function(o) {
+        o.addEventListener('click', function() {
+          if (locked) return;
+          if (o.dataset.ok === '1') {
+            session.score++;
+            o.classList.add('ok');
+            speak(it.w);
+            nextAfter(1200);
+          } else {
+            o.classList.add('bad');
+            card.querySelectorAll('.opt').forEach(function(x) {
+              if (x.dataset.ok === '1') x.classList.add('ok');
+            });
+            if (session.type === 'audio') speak(it.w);
+            nextAfter(1200);
+          }
+        });
       });
-      box.appendChild(s);
+    }
+  }
+
+  tabs.forEach(function(t) {
+    t.addEventListener('click', function() {
+      tabs.forEach(function(x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      if (t.dataset.tab === 'learn') { session = null; renderLearn(); }
+      else startSession(t.dataset.tab);
     });
-    box.appendChild(slots);
-    box.appendChild(fb);
-    buildSec.appendChild(box);
   });
-  c.appendChild(buildSec);
 
   document.addEventListener('click', function(e) {
     var b = e.target.closest('.say');
-    if (b) speak(b.dataset.say);
+    if (b && b.dataset.say) speak(b.dataset.say);
   });
+
+  idle();
 })();
 </script>
 </body>
