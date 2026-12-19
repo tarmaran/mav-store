@@ -84,12 +84,15 @@ function speak(text) {
 
 function rnd(n) { return Math.floor(Math.random() * n); }
 function pick3(w) {
+  // сколько дистракторов доступно: не больше 2 и не больше, чем слов минус один
+  var n = Math.min(2, WORDS.length - 1);
   var idx = [];
-  while (idx.length < 3) {
+  while (idx.length < n) {
     var i = rnd(WORDS.length);
     if (WORDS[i].en !== w.en && idx.indexOf(i) < 0) idx.push(i);
   }
-  return [w, WORDS[idx[0]], WORDS[idx[1]]].sort(function(){return Math.random()-0.5;});
+  return [w].concat(idx.map(function(i){ return WORDS[i]; }))
+            .sort(function(){ return Math.random() - 0.5; });
 }
 function norm(s) {
   return s.toLowerCase()
@@ -124,8 +127,8 @@ function showResult() {
     '<div class="center">' +
     '<p class="hint">Сессия завершена!</p>' +
     '<div class="enbig">' + q.score + ' из ' + q.total + '</div>' +
-    '<div class="rubig">правильных ответов</div>' +
     '<div class="btnrow">' +
+    '<div class="rubig">правильных ответов</div>' +
     '<button class="btn" onclick="home()">К упражнениям</button>' +
     '<button class="btn gold" onclick="' + q.restart + '()">Ещё раз</button>' +
     '</div></div>';
