@@ -26,13 +26,45 @@
 <body>
   <h1>MAV-store</h1>
   <p class="sub">Игры и приложения от вашего учителя</p>
-  <a class="banner" href="mav-store.apk" download>⬇ Скачать MAV-store (APK)</a>
+  <a class="banner" id="dl" href="mav-store.apk" download>⬇ Скачать MAV-store (APK)</a>
   <div class="grid">
     <a class="card" href="bubva.html?v=2">
       <div class="ico">🔤</div>
       <div class="name">Буквы</div>
       <div class="desc">Нажми на букву — услышишь её звук</div>
     </a>
+    <a class="card" href="zvuk-i.html?v=2">
+      <div class="ico">🐟</div>
+      <div class="name">Звук [i]</div>
+      <div class="desc">Слова с озвучкой и задания</div>
+    </a>
+    <a class="card" href="urok1.html?v=2">
+      <div class="ico">📘</div>
+      <div class="name">Тренажёр 1</div>
+      <div class="desc">Урок-комплекс: 37 слов, 5 упражнений</div>
+    </a>
+    <a class="card" href="urok2.html?v=4">
+      <div class="ico">📗</div>
+      <div class="name">Тренажёр 2</div>
+      <div class="desc">Урок-комплекс: 101 слово, 5 упражнений</div>
+    </a>
   </div>
+
+<script>
+// Внутри приложения есть мост MAVTTS — там кнопка скачивания не нужна
+function inApp() {
+  return !!(window.MAVTTS && window.MAVTTS.postMessage);
+}
+function hideDownload() {
+  var b = document.getElementById('dl');
+  if (b) b.style.display = 'none';
+}
+if (inApp()) {
+  hideDownload();
+} else {
+  // подстраховка: если мост появился чуть позже — проверим ещё раз
+  setTimeout(function() { if (inApp()) hideDownload(); }, 500);
+}
+</script>
 </body>
 </html>
