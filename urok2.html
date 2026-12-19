@@ -22,12 +22,11 @@
   .search { width:100%; box-sizing:border-box; border:1px solid #B9CBE0;
             border-radius:10px; padding:12px 14px; font-size:16px;
             color:#333; margin-bottom:4px; }
-  .row { display:flex; align-items:center; gap:12px;
-         border-bottom:1px solid #ECEFF3; padding:12px 4px; }
-  .row .en { width:120px; font-size:17px; font-weight:bold; color:#222;
-             flex-shrink:0; }
-  .row .tr { width:120px; color:#8E44AD; font-size:15px; flex-shrink:0; }
-  .row .ru { flex:1; color:#444; font-size:15px; }
+  .row { display:grid; grid-template-columns:100px 100px 1fr 44px; gap:10px;
+         align-items:center; border-bottom:1px solid #ECEFF3; padding:12px 4px; }
+  .row .en { font-size:17px; font-weight:bold; color:#222; }
+  .row .tr { color:#8E44AD; font-size:15px; }
+  .row .ru { color:#444; font-size:15px; }
   .spk { width:44px; height:44px; border-radius:50%; border:none;
          background:#F5A623; font-size:20px; flex-shrink:0; }
   .spk:active { background:#FFC14D; }
@@ -170,6 +169,8 @@ WORDS.forEach(function(w){
   if (w.en === "bye-bye") w.say = "bye bye";
 });
 
+var N_QUEST = 10; // вопросов в одной сессии
+
 function speak(text) {
   if (window.MAVTTS && window.MAVTTS.postMessage) {
     window.MAVTTS.postMessage(text);
@@ -193,8 +194,13 @@ function pick3(w) {
   return [w, WORDS[idx[0]], WORDS[idx[1]]].sort(function(){return Math.random()-0.5;});
 }
 function norm(s) {
-  return s.toLowerCase().replace(/[-–]/g,' ').replace(/,/g,'')
-          .replace(/\s+/g,' ').trim();
+  return s.toLowerCase()
+          .replace(/\(.*?\)/g,' ')
+          .replace(/['’]/g,'')
+          .replace(/[-–]/g,' ')
+          .replace(/,/g,' ')
+          .replace(/\s+/g,' ')
+          .trim();
 }
 
 var TABS = [
@@ -213,14 +219,36 @@ function drawTabs() {
   }).join('');
 }
 
+// ===== ЭКРАН РЕЗУЛЬТАТА =====
+function showResult() {
+  drawTabs();
+  document.getElementById('card').innerHTML =
+    '<div class="center">' +
+    '<p class="hint">Сессия завершена!</p>' +
+    '<div class="enbig">' + q.score + ' из ' + q.total + '</div>' +
+    '<div class="rubig">правильных ответов</div>' +
+    '<div class="btnrow">' +
+    '<button class="btn" onclick="home()">К упражнениям</button>' +
+    '<button class="btn gold" onclick="' + q.restart + '()">Ещё раз</button>' +
+    '</div></div>';
+}
+
+// ===== ГЛАВНОЕ МЕНЮ УПРАЖНЕНИЙ =====
+function home() {
+  curTab = -1; drawTabs();
+  document.getElementById('card').innerHTML =
+    '<div class="center">' +
+    '<p class="hint">Выбери упражнение на вкладках выше.<br>' +
+    'В каждой сессии ' + N_QUEST + ' вопросов.</p></div>';
+}
+
 // ===== УЧИТЬ СЛОВА =====
 var searchQ = '';
 function study() {
   curTab = 0; drawTabs();
   var card = document.getElementById('card');
   if (!card.dataset.searchOn) {
-    // поле поиска создаём ОДИН раз — при вводе оно не пересоздаётся,
-    // поэтому фокус не слетает и клавиатура не сворачивается
+    // поле поиска создаём ОДИН раз — клавиатура не сворачивается при вводе
     card.innerHTML =
       '<p class="hint">Нажми на 🔊, чтобы услышать слово.<br>Поиск по списку:</p>' +
       '<input class="search" id="q" placeholder="Введите слово или перевод...">' +
@@ -228,7 +256,6 @@ function study() {
     document.getElementById('q').addEventListener('input', function() {
       searchQ = this.value;
       drawList();
-      // страховка: вернуть фокус и каретку в конец строки
       this.focus();
       this.setSelectionRange(this.value.length, this.value.length);
     });
@@ -253,11 +280,12 @@ function drawList() {
 
 // ===== СЛОВО → ПЕРЕВОД и ПЕРЕВОД → СЛОВО =====
 var q = null;
-function quizEnRu() { curTab = 1; startChoice('en'); }
-function quizRuEn() { curTab = 2; startChoice('ru'); }
-function startChoice(dir) {
-  drawTabs();
-  q = { dir: dir, w: WORDS[rnd(WORDS.length)], score: 0, total: 0 };
+function quizEnRu() { startChoice('en', 'quizEnRu'); }
+function quizRuEn() { startChoice('ru', 'quizRuEn'); }
+function startChoice(dir, restart) {
+  curTab = (dir === 'en') ? 1 : 2; drawTabs();
+  q = { dir: dir, restart: restart,
+        w: WORDS[rnd(WORDS.length)], score: 0, total: 0 };
   drawChoice();
 }
 function drawChoice() {
@@ -287,9 +315,8 @@ function drawChoice() {
     '<div class="score">Правильно: ' + q.score + ' из ' + q.total + '</div>';
 }
 function answer(en) {
-  var right = (en === q.w.en);
   q.total++;
-  if (right) {
+  if (en === q.w.en) {
     q.score++;
     speak(q.w.say);
     setFb('ok', 'Верно!');
@@ -308,6 +335,7 @@ function setFb(cls, text) {
   if (s) s.textContent = 'Правильно: ' + q.score + ' из ' + q.total;
 }
 function nextChoice() {
+  if (q.total >= N_QUEST) { showResult(); return; }
   q.w = WORDS[rnd(WORDS.length)];
   drawChoice();
 }
@@ -315,7 +343,8 @@ function nextChoice() {
 // ===== АУДИРОВАНИЕ =====
 function quizAudio() {
   curTab = 3; drawTabs();
-  q = { w: WORDS[rnd(WORDS.length)], score: 0, total: 0 };
+  q = { restart: 'quizAudio',
+        w: WORDS[rnd(WORDS.length)], score: 0, total: 0 };
   drawAudio();
 }
 function drawAudio() {
@@ -345,6 +374,7 @@ function answerAudio(en) {
   }
 }
 function nextAudio() {
+  if (q.total >= N_QUEST) { showResult(); return; }
   q.w = WORDS[rnd(WORDS.length)];
   drawAudio();
 }
@@ -352,7 +382,8 @@ function nextAudio() {
 // ===== ВПИШИ СЛОВО =====
 function quizType() {
   curTab = 4; drawTabs();
-  q = { w: WORDS[rnd(WORDS.length)], score: 0, total: 0 };
+  q = { restart: 'quizType',
+        w: WORDS[rnd(WORDS.length)], score: 0, total: 0 };
   drawType();
 }
 function drawType() {
@@ -383,11 +414,12 @@ function checkType() {
   }
 }
 function nextType() {
+  if (q.total >= N_QUEST) { showResult(); return; }
   q.w = WORDS[rnd(WORDS.length)];
   drawType();
 }
 
-study();
+home();
 </script>
 </body>
 </html>
