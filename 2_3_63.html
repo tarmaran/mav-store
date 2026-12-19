@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 2 — стр. 63, упр. 3</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; color: #222; }
+  h1 { color: #1a7ac0; font-size: 1.4em; }
+  .meta { color: #666; font-size: 0.95em; }
+  ol.words li { margin: 12px 0; font-size: 1.2em; }
+  .say { background: none; border: none; cursor: pointer; font-size: 1.1em; }
+  .note { background: #fff8c5; border: 1px solid #e0d07a; border-radius: 8px; padding: 12px 16px; margin-top: 20px; }
+  .note h2 { font-size: 1.05em; margin: 0 0 8px 0; }
+  .note table { border-collapse: collapse; width: 100%; font-size: 0.95em; }
+  .note td { border: 1px solid #d8c860; padding: 4px 8px; }
+</style>
+</head>
+<body>
+  <h1>Module 2 — Food (стр. 63)</h1>
+  <p class="meta">Упр. 3: соотнеси слова с картинками. a honey, b bread, c cheese, d meat.</p>
+  <ol class="words">
+      <li><b>bread</b> — /брэд/ — хлеб <button class="say" data-say="bread">🔊</button></li>
+      <li><b>cheese</b> — /чи:з/ — сыр <button class="say" data-say="cheese">🔊</button></li>
+      <li><b>honey</b> — /ха́ни/ — мёд <button class="say" data-say="honey">🔊</button></li>
+      <li><b>meat</b> — /ми:т/ — мясо <button class="say" data-say="meat">🔊</button></li>
+  </ol>
+  <div class="note">
+    <h2>Правила чтения</h2>
+    <table>
+      <tr><td>ea = и: (долгое)</td><td>meat — ми:т</td></tr>
+      <tr><td>ch = ч (не «к»!)</td><td>cheese — чи:з</td></tr>
+      <tr><td>ea = э — исключение</td><td>bread — брэд</td></tr>
+      <tr><td>o = а (краткое)</td><td>honey — ха́ни</td></tr>
+      <tr><td>y на конце после согласной = и</td><td>honey — ха́ни</td></tr>
+    </table>
+  </div>
+<script>
+(function() {
+  var voices = [];
+  function pick() {
+    voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    var en = voices.filter(function(v) { return /^en(-|_)GB/i.test(v.lang); });
+    var female = en.filter(function(v) { return /female|zira|hazel|libby|sonia/i.test(v.name); });
+    return female[0] || en[0] || null;
+  }
+  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = pick;
+  document.querySelectorAll('.say').forEach(function(b) {
+    b.addEventListener('click', function() {
+      if (!window.speechSynthesis) return;
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(b.dataset.say);
+      u.lang = 'en-GB';
+      var v = pick(); if (v) u.voice = v;
+      u.rate = 0.85;
+      speechSynthesis.speak(u);
+    });
+  });
+})();
+</script>
+</body>
+</html>
