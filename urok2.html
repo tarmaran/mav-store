@@ -51,9 +51,6 @@
   input[type=text].typein { background:#fff; border:2px solid #1B6CB5;
         border-radius:10px; color:#222; font-size:20px; padding:12px;
         width:240px; text-align:center; }
-  .navbtn { background:#1B6CB5; color:#fff; text-decoration:none;
-            font-size:13px; padding:8px 16px; border-radius:20px;
-            margin:0 0 10px; }
 </style>
 </head>
 <body>
@@ -201,7 +198,7 @@ function norm(s) {
 }
 
 var TABS = [
-  { name:'Учить слова',      fn:'study(0)' },
+  { name:'Учить слова',      fn:'study()' },
   { name:'Слово → перевод',  fn:'quizEnRu()' },
   { name:'Перевод → слово',  fn:'quizRuEn()' },
   { name:'Аудирование',      fn:'quizAudio()' },
@@ -220,14 +217,31 @@ function drawTabs() {
 var searchQ = '';
 function study() {
   curTab = 0; drawTabs();
+  var card = document.getElementById('card');
+  if (!card.dataset.searchOn) {
+    // поле поиска создаём ОДИН раз — при вводе оно не пересоздаётся,
+    // поэтому фокус не слетает и клавиатура не сворачивается
+    card.innerHTML =
+      '<p class="hint">Нажми на 🔊, чтобы услышать слово.<br>Поиск по списку:</p>' +
+      '<input class="search" id="q" placeholder="Введите слово или перевод...">' +
+      '<div id="list"></div>';
+    document.getElementById('q').addEventListener('input', function() {
+      searchQ = this.value;
+      drawList();
+      // страховка: вернуть фокус и каретку в конец строки
+      this.focus();
+      this.setSelectionRange(this.value.length, this.value.length);
+    });
+    card.dataset.searchOn = '1';
+  }
+  drawList();
+}
+function drawList() {
   var list = WORDS.filter(function(w) {
     return w.en.toLowerCase().indexOf(searchQ.toLowerCase()) >= 0 ||
            w.ru.toLowerCase().indexOf(searchQ.toLowerCase()) >= 0;
   });
-  document.getElementById('card').innerHTML =
-    '<p class="hint">Нажми на 🔊, чтобы услышать слово.<br>Поиск по списку:</p>' +
-    '<input class="search" id="q" value="' + searchQ.replace(/"/g,'&quot;') +
-      '" oninput="searchQ=this.value;study()" placeholder="Введите слово или перевод...">' +
+  document.getElementById('list').innerHTML =
     list.map(function(w) {
       return '<div class="row"><div class="en">' + w.en + '</div>' +
         '<div class="tr">/' + w.tr + '/</div>' +
@@ -235,8 +249,6 @@ function study() {
         '<button class="spk" onclick="speak(WORDS[' + WORDS.indexOf(w) +
         '].say)">🔊</button></div>';
     }).join('') || '<p class="hint">Ничего не найдено</p>';
-  if (document.getElementById('q') &&
-      searchQ && document.activeElement !== document.getElementById('q')) {}
 }
 
 // ===== СЛОВО → ПЕРЕВОД и ПЕРЕВОД → СЛОВО =====
