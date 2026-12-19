@@ -3,12 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spotlight — тренажёры (2 класс)</title>
+<title>Spotlight — тренажёры</title>
 <style>
   body { margin:0; background:#EAF1F8; color:#222; font-family:sans-serif;
          display:flex; flex-direction:column; align-items:center; min-height:100vh; }
   h1 { color:#1B5E9E; margin:20px 0 4px; font-size:26px; }
-  .sub { color:#777; margin:0 0 18px; font-size:13px; }
+  .sub { color:#777; margin:0 0 14px; font-size:13px; }
+  .grades { display:flex; gap:6px; flex-wrap:wrap; justify-content:center;
+            margin-bottom:20px; padding:0 10px; }
+  .g { background:#D6E6F5; color:#1B5E9E; border:none; border-radius:20px;
+       font-size:14px; padding:8px 14px; font-weight:bold; }
+  .g.active { background:#1B6CB5; color:#fff; }
+  .g.empty { color:#8AA9C9; }
   .mod { width:calc(100% - 24px); max-width:520px; margin-bottom:26px; }
   .modname { background:#1B6CB5; color:#fff; border-radius:14px;
              padding:10px 16px; font-size:17px; font-weight:bold;
@@ -21,47 +27,88 @@
   .card .num { font-size:20px; font-weight:bold; color:#F5A623; }
   .card .ex { font-size:13px; color:#555; margin-top:2px; }
   .card .cnt { font-size:11px; color:#999; margin-top:4px; }
+  .soon { width:calc(100% - 24px); max-width:520px; background:#fff;
+          border-radius:14px; padding:26px 16px; text-align:center;
+          color:#8AA9C9; font-size:14px; box-shadow:0 1px 4px rgba(0,0,0,0.08);
+          margin-bottom:26px; }
   .back { display:inline-block; margin:10px 0 30px; color:#1B6CB5;
           text-decoration:none; font-size:14px; }
 </style>
 </head>
 <body>
 <h1>Spotlight</h1>
-<p class="sub">2 класс · тренажёры по урокам</p>
-<div id="modules"></div>
+<p class="sub">Тренажёры по урокам учебника</p>
+<div class="grades" id="grades"></div>
+<div id="content"></div>
 <a class="back" href="index.html">← На главную</a>
 
 <script>
+var ALL_GRADES = ['2','3','4','5','6','7','8','9','10','11'];
+var curGrade = '2';
+var DATA = null;
+
+function drawGrades() {
+  document.getElementById('grades').innerHTML =
+    ALL_GRADES.map(function(g) {
+      var cls = document.querySelector('.grades .g[data-g="' + g + '"]');
+      return '<button class="g' + (g === curGrade ? ' active' : '') +
+             '" data-g="' + g + '" onclick="pick(\'' + g + '\')">' +
+             g + ' кл.</button>';
+    }).join('');
+}
+
+function pick(g) {
+  curGrade = g;
+  drawGrades();
+  drawContent();
+}
+
+function drawContent() {
+  var box = document.getElementById('content');
+  var cl = null;
+  if (DATA) {
+    for (var i = 0; i < DATA.classes.length; i++) {
+      if (DATA.classes[i].name === curGrade + ' класс') cl = DATA.classes[i];
+    }
+  }
+  if (!cl || !cl.trainers || cl.trainers.length === 0) {
+    box.innerHTML =
+      '<div class="soon">Тренажёры для ' + curGrade +
+      ' класса скоро появятся 📚</div>';
+    return;
+  }
+  // собираем модули в порядке появления, внутри — по страницам
+  var order = [];
+  var byMod = {};
+  cl.trainers.forEach(function(t) {
+    if (!byMod[t.module]) { byMod[t.module] = []; order.push(t.module); }
+    byMod[t.module].push(t);
+  });
+  order.sort(function(a, b) {
+    var seq = ['My Letters!', 'Letter Blends!', 'Starter Module',
+               'Module 1', 'Module 2', 'Module 3', 'Module 4',
+               'Module 5', 'Module 6', 'Module 7', 'Module 8', 'Module 9', 'Module 10'];
+    return seq.indexOf(a) - seq.indexOf(b);
+  });
+  box.innerHTML =
+    order.map(function(m) {
+      return '<div class="mod"><div class="modname">' + m + '</div>' +
+        '<div class="grid">' +
+        byMod[m].map(function(t) {
+          return '<a class="card" href="' + t.file + '?v=' + t.v + '">' +
+            '<div class="num">стр. ' + t.page + '</div>' +
+            '<div class="ex">упр. ' + t.ex + '</div>' +
+            '<div class="cnt">' + t.words + ' слов</div>' +
+            '</a>';
+        }).join('') +
+        '</div></div>';
+    }).join('');
+}
+
 fetch('spotlight.json')
   .then(function(r){ return r.json(); })
-  .then(function(data) {
-    // собираем модули в порядке появления, внутри — по страницам
-    var order = [];
-    var byMod = {};
-    data.classes.forEach(function(cl) {
-      cl.trainers.forEach(function(t) {
-        if (!byMod[t.module]) { byMod[t.module] = []; order.push(t.module); }
-        byMod[t.module].push(t);
-      });
-    });
-    order.sort(function(a, b) {
-      var seq = ['My Letters!', 'Letter Blends!', 'Starter Module'];
-      return seq.indexOf(a) - seq.indexOf(b);
-    });
-    document.getElementById('modules').innerHTML =
-      order.map(function(m) {
-        return '<div class="mod"><div class="modname">' + m + '</div>' +
-          '<div class="grid">' +
-          byMod[m].map(function(t) {
-            return '<a class="card" href="' + t.file + '?v=' + t.v + '">' +
-              '<div class="num">стр. ' + t.page + '</div>' +
-              '<div class="ex">упр. ' + t.ex + '</div>' +
-              '<div class="cnt">' + t.words + ' слов</div>' +
-              '</a>';
-          }).join('') +
-          '</div></div>';
-      }).join('');
-  });
+  .then(function(data) { DATA = data; drawGrades(); drawContent(); })
+  .catch(function() { drawGrades(); drawContent(); });
 </script>
 </body>
 </html>
