@@ -6,55 +6,143 @@
 <title>Spotlight 2 — стр. 63, упр. 3</title>
 <style>
   body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; color: #222; }
-  h1 { color: #1a7ac0; font-size: 1.4em; }
-  .meta { color: #666; font-size: 0.95em; }
-  ol.words li { margin: 12px 0; font-size: 1.2em; }
+  h1 { color: #1a7ac0; font-size: 1.5em; margin-bottom: 4px; }
+  .meta { color: #666; font-size: 0.95em; margin-top: 0; }
+  .words li { margin: 12px 0; font-size: 1.2em; }
   .say { background: none; border: none; cursor: pointer; font-size: 1.1em; }
-  .note { background: #fff8c5; border: 1px solid #e0d07a; border-radius: 8px; padding: 12px 16px; margin-top: 20px; }
-  .note h2 { font-size: 1.05em; margin: 0 0 8px 0; }
-  .note table { border-collapse: collapse; width: 100%; font-size: 0.95em; }
-  .note td { border: 1px solid #d8c860; padding: 4px 8px; }
+  .section { margin-top: 24px; }
+  .section h2 { font-size: 1.1em; }
+  .q { margin: 16px 0; padding: 10px; border: 1px solid #d0e3f2; border-radius: 8px; }
+  .opt { display: inline-block; border: 1px solid #b9d7ee; border-radius: 6px; padding: 4px 12px; margin: 4px 6px 0 0; cursor: pointer; background: #fff; font-size: 1em; }
+  .opt.ok { background: #c9e9c9; border-color: #5aa85a; }
+  .opt.bad { background: #f5c9c9; border-color: #c05a5a; }
+  .letterbox { font-size: 1.4em; letter-spacing: 6px; margin: 6px 0; min-height: 1.2em; }
+  .letters span { display: inline-block; border: 1px solid #b9d7ee; border-radius: 6px; padding: 4px 8px; margin: 3px; cursor: pointer; background: #fff; font-size: 1.2em; }
+  .feedback { margin-top: 6px; font-size: 0.95em; }
+  .note { background: #fff8c5; border: 1px solid #e0d07a; border-radius: 8px; padding: 12px 16px; margin-top: 24px; font-size: 0.98em; line-height: 1.55; }
 </style>
 </head>
 <body>
-  <h1>Module 2 — Food (стр. 63)</h1>
-  <p class="meta">Упр. 3: соотнеси слова с картинками. a honey, b bread, c cheese, d meat.</p>
-  <ol class="words">
-      <li><b>bread</b> — /брэд/ — хлеб <button class="say" data-say="bread">🔊</button></li>
-      <li><b>cheese</b> — /чи:з/ — сыр <button class="say" data-say="cheese">🔊</button></li>
-      <li><b>honey</b> — /ха́ни/ — мёд <button class="say" data-say="honey">🔊</button></li>
-      <li><b>meat</b> — /ми:т/ — мясо <button class="say" data-say="meat">🔊</button></li>
-  </ol>
-  <div class="note">
-    <h2>Правила чтения</h2>
-    <table>
-      <tr><td>ea = и: (долгое)</td><td>meat — ми:т</td></tr>
-      <tr><td>ch = ч (не «к»!)</td><td>cheese — чи:з</td></tr>
-      <tr><td>ea = э — исключение</td><td>bread — брэд</td></tr>
-      <tr><td>o = а (краткое)</td><td>honey — ха́ни</td></tr>
-      <tr><td>y на конце после согласной = и</td><td>honey — ха́ни</td></tr>
-    </table>
-  </div>
+<h1>The Town Mouse and the Country Mouse!</h1>
+<p class="meta">2 класс · Spotlight · упр. 3, стр. 63 · 4 слова</p>
+<div id="content"></div>
+<div class="note">ea = и: (долгое): meat — ми:т. ch = ч (не «к»!): cheese — чи:з. ea = э — исключение: bread — брэд. o = а (краткое): honey — ха́ни. y на конце после согласной = и: honey — ха́ни.</div>
 <script>
 (function() {
-  var voices = [];
+  var WORDS = [
+    {w: 'bread', tr: 'брэд', ru: 'хлеб', wrong: ['молоко', 'сыр', 'мёд']},
+    {w: 'cheese', tr: 'чи:з', ru: 'сыр', wrong: ['хлеб', 'мясо', 'мёд']},
+    {w: 'honey', tr: 'ха́ни', ru: 'мёд', wrong: ['хлеб', 'сыр', 'мясо']},
+    {w: 'meat', tr: 'ми:т', ru: 'мясо', wrong: ['сыр', 'хлеб', 'мёд']}
+  ];
+
   function pick() {
-    voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
-    var en = voices.filter(function(v) { return /^en(-|_)GB/i.test(v.lang); });
+    if (!window.speechSynthesis) return null;
+    var vs = speechSynthesis.getVoices();
+    var en = vs.filter(function(v) { return /^en(-|_)GB/i.test(v.lang); });
     var female = en.filter(function(v) { return /female|zira|hazel|libby|sonia/i.test(v.name); });
     return female[0] || en[0] || null;
   }
   if (window.speechSynthesis) speechSynthesis.onvoiceschanged = pick;
-  document.querySelectorAll('.say').forEach(function(b) {
-    b.addEventListener('click', function() {
-      if (!window.speechSynthesis) return;
-      speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(b.dataset.say);
-      u.lang = 'en-GB';
-      var v = pick(); if (v) u.voice = v;
-      u.rate = 0.85;
-      speechSynthesis.speak(u);
+
+  function speak(text) {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB';
+    var v = pick(); if (v) u.voice = v;
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+  var c = document.getElementById('content');
+
+  var hLearn = document.createElement('h2');
+  hLearn.textContent = 'Слова';
+  c.appendChild(hLearn);
+  var ol = document.createElement('ol');
+  ol.className = 'words';
+  WORDS.forEach(function(item) {
+    var li = document.createElement('li');
+    li.innerHTML = '<b>' + item.w + '</b> — /' + item.tr + '/ — ' + item.ru +
+      ' <button class="say" data-say="' + item.w + '">&#128266;</button>';
+    ol.appendChild(li);
+  });
+  c.appendChild(ol);
+
+  var hQuiz = document.createElement('h2');
+  hQuiz.textContent = 'Закрепление: выбери перевод';
+  var quizSec = document.createElement('div');
+  quizSec.className = 'section';
+  quizSec.appendChild(hQuiz);
+  WORDS.forEach(function(item) {
+    var opts = item.wrong.concat([item.ru]);
+    opts.sort(function() { return Math.random() - 0.5; });
+    var box = document.createElement('div');
+    box.className = 'q';
+    var head = document.createElement('div');
+    head.innerHTML = '<b>' + item.w + '</b> — <button class="say" data-say="' + item.w + '">&#128266;</button>';
+    box.appendChild(head);
+    opts.forEach(function(o) {
+      var s = document.createElement('span');
+      s.className = 'opt';
+      s.textContent = o;
+      s.addEventListener('click', function() {
+        if (s.classList.contains('ok') || s.classList.contains('bad')) return;
+        if (o === item.ru) { s.classList.add('ok'); }
+        else { s.classList.add('bad'); }
+      });
+      box.appendChild(s);
     });
+    quizSec.appendChild(box);
+  });
+  c.appendChild(quizSec);
+
+  var hBuild = document.createElement('h2');
+  hBuild.textContent = 'Закрепление: собери слово';
+  var buildSec = document.createElement('div');
+  buildSec.className = 'section';
+  buildSec.appendChild(hBuild);
+  WORDS.forEach(function(item) {
+    var box = document.createElement('div');
+    box.className = 'q';
+    var ru = document.createElement('div');
+    ru.textContent = item.ru + ' (' + item.tr + ')';
+    box.appendChild(ru);
+    var slots = document.createElement('div');
+    slots.className = 'letterbox';
+    var fb = document.createElement('div');
+    fb.className = 'feedback';
+    var letters = item.w.split('');
+    letters.sort(function() { return Math.random() - 0.5; });
+    var typed = [];
+    letters.forEach(function(ch) {
+      var s = document.createElement('span');
+      s.textContent = ch;
+      s.addEventListener('click', function() {
+        typed.push(ch);
+        slots.textContent = typed.join(' ');
+        if (typed.length === item.w.length) {
+          if (typed.join('') === item.w) {
+            fb.innerHTML = 'Верно! <button class="say" data-say="' + item.w + '">&#128266;</button>';
+            speak(item.w);
+          } else {
+            fb.textContent = 'Не то слово, попробуй ещё раз.';
+          }
+          typed = [];
+        }
+      });
+      box.appendChild(s);
+    });
+    box.appendChild(slots);
+    box.appendChild(fb);
+    buildSec.appendChild(box);
+  });
+  c.appendChild(buildSec);
+
+  document.addEventListener('click', function(e) {
+    var b = e.target.closest('.say');
+    if (b) speak(b.dataset.say);
   });
 })();
 </script>
