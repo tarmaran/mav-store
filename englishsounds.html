@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звуки английского языка</title>
+<style>
+  body { margin:0; background:#EAF1F8; color:#222; font-family:sans-serif;
+         display:flex; flex-direction:column; align-items:center; min-height:100vh; }
+  h1 { color:#1B5E9E; margin:18px 0 4px; font-size:26px; }
+  .sub { color:#777; margin:0 0 14px; font-size:13px; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+          margin-bottom:16px; padding:0 10px; }
+  .tab { background:#D6E6F5; color:#1B5E9E; border:none; border-radius:22px;
+         font-size:15px; padding:9px 18px; font-weight:bold; }
+  .tab.active { background:#1B6CB5; color:#fff; }
+  .card { background:#fff; border-radius:18px; padding:18px 16px;
+          box-shadow:0 2px 10px rgba(0,0,0,0.08);
+          max-width:720px; width:calc(100% - 24px); margin-bottom:32px;
+          box-sizing:border-box; }
+  .gr { color:#1B6CB5; font-size:16px; font-weight:bold;
+        text-align:left; margin:16px 0 2px; }
+  .srow { display:grid; grid-template-columns:64px 1fr 44px; gap:10px;
+          align-items:center; border-bottom:1px solid #ECEFF3;
+          padding:10px 4px; }
+  .ipa { font-size:24px; font-weight:bold; color:#8E44AD; }
+  .hint2 { font-size:13px; color:#555; }
+  .sex { font-size:15px; color:#222; margin-top:2px; }
+  .sex .t { color:#8E44AD; }
+  .sex .r { color:#444; }
+  .spk { width:44px; height:44px; border-radius:50%; border:none;
+         background:#F5A623; font-size:20px; flex-shrink:0; }
+  .spk:active { background:#FFC14D; }
+  .spk.big { width:56px; height:56px; font-size:24px; }
+  .center { text-align:center; }
+  .enbig { font-size:34px; font-weight:bold; color:#1B5E9E; }
+  .hint { color:#555; font-size:13px; text-align:center; margin:2px 0 10px; }
+  .opts { display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+  .opt { background:#D6E6F5; border:none; color:#1B5E9E; font-size:22px;
+         font-weight:bold; padding:14px; border-radius:12px; text-align:center; }
+  .opt:active { background:#1B6CB5; color:#fff; }
+  .fb { font-size:15px; margin-top:12px; min-height:22px; text-align:center; }
+  .fb.ok { color:#1E8E4E; }
+  .fb.err { color:#C43E3E; }
+  .score { color:#F5A623; font-size:14px; margin-top:8px; text-align:center; }
+  .btn { background:#1B6CB5; border:none; color:#fff; font-weight:bold;
+         font-size:16px; padding:12px 22px; border-radius:12px; }
+  .btn.gold { background:#F5A623; }
+  .btnrow { display:flex; gap:10px; justify-content:center; margin-top:18px; }
+</style>
+</head>
+<body>
+<h1>Звуки английского языка</h1>
+<p class="sub">Все 44 звука: нажми 🔊 и слушай слово-пример</p>
+<div class="tabs" id="tabs"></div>
+<div class="card" id="card"></div>
+
+<script>
+// ==== 44 ЗВУКА: [знак, подсказка, слово-пример, транскрипция, перевод] ====
+var GROUPS = [
+{ name:"Гласные (монофтонги)", items:[
+ ["i:","долгий «и» — тяни: и-и-и","see","си:","видеть"],
+ ["ɪ","краткий «и», легче русского","fish","фиш","рыба"],
+ ["e","как русский «э»","pen","пэн","ручка"],
+ ["æ","между «а» и «э», рот широкий","cat","кэт","кот"],
+ ["ɑ:","долгий «а»","car","ка:","машина"],
+ ["ɒ","краткий «о»","dog","дог","собака"],
+ ["ɔ:","долгий «о»","ball","бо:л","мяч"],
+ ["ʊ","краткий «у», почти без губ","book","бук","книга"],
+ ["u:","долгий «у»","blue","блю:","синий"],
+ ["ʌ","краткий «а», как в «мама»","sun","сан","солнце"],
+ ["ɜ:","долгий «ё» без «й»","bird","бё:д","птица"],
+ ["ə","самый слабый, безударный","about","эбаут","о, около"]
+]},
+{ name:"Дифтонги (двойные гласные)", items:[
+ ["eɪ","«эй»","day","дэй","день"],
+ ["aɪ","«ай»","five","файв","пять"],
+ ["ɔɪ","«ой»","boy","бой","мальчик"],
+ ["aʊ","«ау»","house","хаус","дом"],
+ ["əʊ","«оу»","phone","фоун","телефон"],
+ ["ɪə","«иэ»","near","ниэ","близко"],
+ ["eə","«эа»","hair","хээ","волосы"],
+ ["ʊə","«уэ»","tour","туэ","тур, поездка"]
+]},
+{ name:"Согласные", items:[
+ ["p","как русская «п»","pen","пэн","ручка"],
+ ["b","как русская «б»","bed","бэд","кровать"],
+ ["t","как русская «т»","ten","тэн","десять"],
+ ["d","как русская «д»","dog","дог","собака"],
+ ["k","как русская «к»","cat","кэт","кот"],
+ ["g","как русская «г»","girl","гё:л","девочка"],
+ ["f","как русская «ф»","fish","фиш","рыба"],
+ ["v","как русская «в»","five","файв","пять"],
+ ["θ","как «с», но язык между зубами","three","три:","три"],
+ ["ð","как «з», но язык между зубами","this","зис","это"],
+ ["s","как русская «с»","six","сикс","шесть"],
+ ["z","как русская «з»","zoo","зу:","зоопарк"],
+ ["ʃ","как русская «ш»","ship","шип","корабль"],
+ ["ʒ","как «ж» в слове «жюри»","television","тэлэвижн","телевизор"],
+ ["tʃ","как русская «ч»","chair","чээ","стул"],
+ ["dʒ","как русская «дж»","jam","джэм","варенье"],
+ ["m","как русская «м»","moon","му:н","луна"],
+ ["n","как русская «н»","nose","ноуз","нос"],
+ ["ŋ","«н» в нос, как в слове «кинг»","king","кин","король"],
+ ["h","лёгкий выдох, как «х»","hat","хэт","шляпа"],
+ ["l","как русская «л»","leg","лэг","нога"],
+ ["r","как «р», но без раскатов","red","рэд","красный"],
+ ["w","как «у» с губами трубочкой","wet","уэт","мокрый"],
+ ["j","как русская «й»","yes","йес","да"]
+]}
+].map(function(g){
+  g.items = g.items.map(function(s){
+    return { ip:s[0], h:s[1], ex:s[2], tr:s[3], ru:s[4], say:s[2] };
+  });
+  return g;
+});
+var ITEMS = [];
+GROUPS.forEach(function(g){ ITEMS = ITEMS.concat(g.items); });
+
+var N_QUEST = 10; // вопросов в одной сессии
+
+function speak(text) {
+  if (window.MAVTTS && window.MAVTTS.postMessage) {
+    window.MAVTTS.postMessage(text);
+    return;
+  }
+  if (window.speechSynthesis) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.pitch = 1.3; u.rate = 0.8;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }
+}
+
+function rnd(n) { return Math.floor(Math.random() * n); }
+function idxOf(item) { return ITEMS.indexOf(item); }
+
+var TABS = [
+  { name:'Звуки',      fn:'showSounds()' },
+  { name:'Упражнение', fn:'quizStart()' }
+];
+var curTab = 0;
+
+function drawTabs() {
+  document.getElementById('tabs').innerHTML = TABS.map(function(t, i) {
+    return '<button class="tab' + (i === curTab ? ' active' : '') +
+           '" onclick="' + t.fn + '">' + t.name + '</button>';
+  }).join('');
+}
+
+// ===== СПИСОК ЗВУКОВ =====
+function rowHtml(item) {
+  return '<div class="srow">' +
+    '<div class="ipa">[' + item.ip + ']</div>' +
+    '<div><div class="hint2">' + item.h + '</div>' +
+    '<div class="sex">' + item.ex + ' <span class="t">[' + item.tr +
+    ']</span> — <span class="r">' + item.ru + '</span></div></div>' +
+    '<button class="spk" onclick="speak(ITEMS[' + idxOf(item) +
+    '].say)">🔊</button></div>';
+}
+function showSounds() {
+  curTab = 0; drawTabs();
+  document.getElementById('card').innerHTML =
+    GROUPS.map(function(g) {
+      return '<div class="gr">' + g.name + '</div>' +
+             g.items.map(rowHtml).join('');
+    }).join('');
+}
+
+// ===== УПРАЖНЕНИЕ: КАКОЙ ЗВУК В СЛОВЕ? =====
+var q = null;
+function quizStart() {
+  curTab = 1; drawTabs();
+  q = { w: ITEMS[rnd(ITEMS.length)], score: 0, total: 0 };
+  drawQuiz();
+}
+function drawQuiz() {
+  var opts = [q.w];
+  while (opts.length < 3) {
+    var i = ITEMS[rnd(ITEMS.length)];
+    if (i.ip !== q.w.ip && !opts.some(function(o){ return o.ip === i.ip; })) opts.push(i);
+  }
+  opts.sort(function(){ return Math.random() - 0.5; });
+  document.getElementById('card').innerHTML =
+    '<p class="hint">Слушай слово и выбери звук, который в нём есть</p>' +
+    '<div class="center"><button class="spk big" onclick="speak(ITEMS[' +
+      idxOf(q.w) + '].say)">🔊</button></div>' +
+    '<div class="center"><div class="enbig">' + q.w.ex + '</div>' +
+    '<div class="sex" style="margin-top:4px">[' + q.w.tr + '] — ' + q.w.ru +
+    '</div></div>' +
+    '<div class="opts">' +
+    opts.map(function(o){
+      return '<button class="opt" onclick="answerQ(\'' + o.ip + '\')">[' +
+        o.ip + ']</button>';
+    }).join('') + '</div>' +
+    '<div class="fb" id="fb"></div>' +
+    '<div class="score">Правильно: ' + q.score + ' из ' + q.total + '</div>';
+  setTimeout(function(){ speak(q.w.say); }, 400);
+}
+function answerQ(ip) {
+  q.total++;
+  if (ip === q.w.ip) {
+    q.score++;
+    setFb('ok', 'Верно! [' + q.w.ip + '] ' + q.w.h +
+      ' — ' + q.w.ex + ' [' + q.w.tr + ']');
+    setTimeout(nextQuiz, 1400);
+  } else {
+    setFb('err', 'В этом слове звук [' + q.w.ip + '] ' + q.w.h +
+      ' — ' + q.w.ex);
+    setTimeout(nextQuiz, 2200);
+  }
+}
+function setFb(cls, text) {
+  var f = document.getElementById('fb');
+  f.className = 'fb ' + cls;
+  f.textContent = text;
+  var s = document.querySelector('.score');
+  if (s) s.textContent = 'Правильно: ' + q.score + ' из ' + q.total;
+}
+function nextQuiz() {
+  if (q.total >= N_QUEST) { showResult(); return; }
+  q.w = ITEMS[rnd(ITEMS.length)];
+  drawQuiz();
+}
+
+// ===== ЭКРАН РЕЗУЛЬТАТА =====
+function showResult() {
+  document.getElementById('card').innerHTML =
+    '<div class="center">' +
+    '<p class="hint">Сессия завершена!</p>' +
+    '<div class="enbig">' + q.score + ' из ' + q.total + '</div>' +
+    '<div style="font-size:17px;color:#333;margin-top:10px">правильных ответов</div>' +
+    '<div class="btnrow">' +
+    '<button class="btn" onclick="showSounds()">К звукам</button>' +
+    '<button class="btn gold" onclick="quizStart()">Ещё раз</button>' +
+    '</div></div>';
+}
+
+showSounds();
+</script>
+</body>
+</html>
