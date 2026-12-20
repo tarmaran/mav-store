@@ -27,7 +27,8 @@
         { "file": "2b_1_8.html", "v": 1, "module": "Module 3", "ex": 1, "page": 8, "words": 4 },
         { "file": "2b_1_12.html", "v": 3, "module": "Module 3", "ex": 1, "page": 12, "words": 4 },
         { "file": "2b_2_17.html", "v": 2, "module": "Module 3", "ex": 2, "page": 17, "words": 8 },
-        { "file": "2b_1_22.html", "v": 3, "module": "Module 4", "ex": 1, "page": 22, "words": 10 }
+        { "file": "2b_1_22.html", "v": 3, "module": "Module 4", "ex": 1, "page": 22, "words": 10 },
+        { "file": "2b_1_26.html", "v": 3, "module": "Module 4", "ex": 1, "page": 26, "words": 6 }
       ]
     }
   ]
