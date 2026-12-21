@@ -38,6 +38,38 @@
         { "file": "2b_1_53.html", "v": 1, "module": "Module 5", "ex": "Spotlight on Russia", "page": 53, "words": 5 },
         { "file": "game_2class_final.html", "v": 2, "module": "Игры", "ex": "Повторение за год", "page": 0, "words": 117 }
       ]
+    },
+    {
+      "name": "3 класс",
+      "trainers": [
+        { "file": "3_1_4.html", "v": 1, "module": "Вводный модуль", "ex": 1, "page": 4, "words": 6 },
+        { "file": "3_1_6.html", "v": 1, "module": "Вводный модуль", "ex": 2, "page": 6, "words": 18 },
+        { "file": "3_1_10.html", "v": 1, "module": "Module 1", "ex": 1, "page": 10, "words": 10 },
+        { "file": "3_1_12.html", "v": 1, "module": "Module 1", "ex": 2, "page": 12, "words": 9 },
+        { "file": "3_1_14.html", "v": 1, "module": "Module 1", "ex": "Fun at school", "page": 14, "words": 8 },
+        { "file": "3_1_15.html", "v": 1, "module": "Module 1", "ex": "The Toy Soldier", "page": 15, "words": 8 },
+        { "file": "3_1_18.html", "v": 1, "module": "Module 1", "ex": "Spotlight on Russia", "page": 18, "words": 11 },
+        { "file": "3_1_26.html", "v": 1, "module": "Module 2", "ex": 1, "page": 26, "words": 9 },
+        { "file": "3_1_28.html", "v": 1, "module": "Module 2", "ex": "Fun at school", "page": 28, "words": 7 },
+        { "file": "3_1_32.html", "v": 1, "module": "Module 2", "ex": 2, "page": 32, "words": 6 },
+        { "file": "3_1_34.html", "v": 1, "module": "Module 2", "ex": "Spotlight on Russia", "page": 34, "words": 5 },
+        { "file": "3_1_38.html", "v": 1, "module": "Module 3", "ex": 1, "page": 38, "words": 7 },
+        { "file": "3_1_42.html", "v": 1, "module": "Module 3", "ex": "The Toy Soldier", "page": 42, "words": 4 },
+        { "file": "3_1_44.html", "v": 1, "module": "Module 3", "ex": 2, "page": 44, "words": 11 },
+        { "file": "3_1_46.html", "v": 1, "module": "Module 3", "ex": 3, "page": 46, "words": 5 },
+        { "file": "3_1_52.html", "v": 1, "module": "Module 4", "ex": 1, "page": 52, "words": 7 },
+        { "file": "3_1_56.html", "v": 1, "module": "Module 4", "ex": "The Toy Soldier", "page": 56, "words": 4 },
+        { "file": "3_1_60.html", "v": 1, "module": "Module 4", "ex": 2, "page": 60, "words": 8 },
+        { "file": "3b_1_62.html", "v": 1, "module": "Module 5", "ex": 1, "page": 62, "words": 17 },
+        { "file": "3b_1_70.html", "v": 1, "module": "Module 5", "ex": "Spotlight on Russia", "page": 70, "words": 4 },
+        { "file": "3b_1_72.html", "v": 1, "module": "Module 5", "ex": 2, "page": 72, "words": 12 },
+        { "file": "3b_1_92.html", "v": 1, "module": "Module 6", "ex": 1, "page": 92, "words": 12 },
+        { "file": "3b_1_102.html", "v": 1, "module": "Module 6", "ex": 2, "page": 102, "words": 7 },
+        { "file": "3b_1_106.html", "v": 1, "module": "Module 7", "ex": 1, "page": 106, "words": 8 },
+        { "file": "3b_1_116.html", "v": 1, "module": "Module 7", "ex": 2, "page": 116, "words": 8 },
+        { "file": "3b_1_122.html", "v": 1, "module": "Module 8", "ex": 1, "page": 122, "words": 10 },
+        { "file": "3b_1_132.html", "v": 1, "module": "Module 8", "ex": 2, "page": 132, "words": 14 }
+      ]
     }
   ]
 }
