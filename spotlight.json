@@ -68,7 +68,8 @@
         { "file": "3b_1_106.html", "v": 1, "module": "Module 7", "ex": 1, "page": 106, "words": 8 },
         { "file": "3b_1_116.html", "v": 1, "module": "Module 7", "ex": 2, "page": 116, "words": 8 },
         { "file": "3b_1_122.html", "v": 1, "module": "Module 8", "ex": 1, "page": 122, "words": 10 },
-        { "file": "3b_1_132.html", "v": 1, "module": "Module 8", "ex": 2, "page": 132, "words": 14 }
+        { "file": "3b_1_132.html", "v": 1, "module": "Module 8", "ex": 2, "page": 132, "words": 14 },
+        { "file": "game_3class_final.html", "v": 1, "module": "Игры", "ex": "Повторение за год", "page": 0, "words": 223 }
       ]
     }
   ]
