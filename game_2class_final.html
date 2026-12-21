@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Закрепление лексики — 2 класс</title>
+<style>
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; padding: 12px; background: #eaf2fb; font-family: 'Segoe UI', Arial, sans-serif; color: #222; text-align: center; }
+h1 { color: #1668c1; font-size: 1.5em; margin: 2px 0 4px; }
+.meta { color: #8a94a6; font-size: .9em; margin: 0 0 6px; }
+.hud { display: flex; justify-content: center; gap: 18px; font-weight: 600; margin-bottom: 6px; }
+.hearts { color: #e74c3c; }
+#task { background: #fff; border-radius: 14px; box-shadow: 0 2px 8px rgba(30,60,120,.08); display: inline-block; padding: 8px 24px; font-size: 1.35em; font-weight: 700; color: #333; margin-bottom: 6px; }
+#playfield { position: relative; height: calc(100vh - 170px); min-height: 240px; max-width: 760px; margin: 0 auto; background: linear-gradient(#dcedff, #eaf2fb); border-radius: 16px; overflow: hidden; }
+.balloon { position: absolute; color: #7a4a00; border-radius: 22px; padding: 12px 18px; font-weight: 700; font-size: 1.05em; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,.12); user-select: none; white-space: nowrap; transition: transform .3s, opacity .3s; }
+.balloon.pop { transform: translateX(-50%) scale(1.4); opacity: 0; }
+.balloon.bad { background: #f9d7d7 !important; color: #c0392b !important; animation: shake .3s; }
+@keyframes shake { 0% { margin-left: 0; } 25% { margin-left: -6px; } 75% { margin-left: 6px; } 100% { margin-left: 0; } }
+#fb { min-height: 1.6em; font-weight: 600; margin-top: 6px; }
+#fb.ok { color: #2e7d32; }
+#fb.err { color: #c0392b; }
+.screen { position: absolute; inset: 0; background: rgba(234,242,251,.97); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; z-index: 5; padding: 20px; }
+.big { font-size: 2em; font-weight: 700; color: #1668c1; }
+.btn { background: #1668c1; color: #fff; border: none; border-radius: 10px; padding: 14px 30px; font-size: 1.1em; font-weight: 600; cursor: pointer; font-family: inherit; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<h1>Закрепление лексики</h1>
+<p class="meta">2 класс · весь год · Spotlight · 117 слов</p>
+<div class="hud">
+  <span>Очки: <span id="score">0</span></span>
+  <span>Ур. <span id="level">1</span></span>
+  <span class="hearts" id="hearts"></span>
+</div>
+<div id="task">—</div>
+<div id="playfield">
+  <div class="screen" id="screen">
+    <div class="big" id="scrTitle">Ловец слов</div>
+    <div id="scrText">Сверху — русский перевод.<br>Лови шарик с английским словом!<br>Промах и улетевший шарик отнимают жизнь.</div>
+    <button class="btn" id="startBtn">Начать игру</button>
+  </div>
+</div>
+<div id="fb"></div>
+<script>
+var WORDS = [
+["hello", "хэло́у", "привет"],
+["goodbye", "гудба́й", "пока"],
+["mummy", "ма́ми", "мама"],
+["daddy", "дэ́ди", "папа"],
+["brother", "брэ́дэ", "брат"],
+["sister", "си́стэ", "сестра"],
+["grandma", "грэ́нма", "бабушка"],
+["grandpa", "грэ́нпэ", "дедушка"],
+["family", "фэ́мили", "семья"],
+["friend", "фрэнд", "друг"],
+["house", "ха́ус", "дом"],
+["garden", "га́:дн", "сад"],
+["tree house", "три: ха́ус", "домик на дереве"],
+["bedroom", "бэ́дру:м", "спальня"],
+["bathroom", "ба́:фру:м", "ванная"],
+["living room", "ли́вин ру:м", "гостиная"],
+["kitchen", "ки́чин", "кухня"],
+["door", "до:", "дверь"],
+["window", "уи́ндоу", "окно"],
+["chair", "чэ:", "стул"],
+["table", "тэ́йбл", "стол"],
+["bed", "бэд", "кровать"],
+["one", "уа́н", "один"],
+["two", "ту:", "два"],
+["three", "три:", "три"],
+["four", "фо:", "четыре"],
+["five", "фа́йв", "пять"],
+["six", "сикс", "шесть"],
+["seven", "сэ́вн", "семь"],
+["eight", "эйт", "восемь"],
+["nine", "найн", "девять"],
+["ten", "тэн", "десять"],
+["cake", "кейк", "торт"],
+["candle", "кэ́:ндл", "свечка"],
+["party", "па́:ти", "вечеринка"],
+["birthday", "бё:сдэй", "день рождения"],
+["happy birthday", "хэ́пи бё:сдэй", "с днём рождения"],
+["yellow", "е́лоу", "жёлтый"],
+["orange", "о́риндж", "оранжевый"],
+["purple", "пё:пл", "фиолетовый"],
+["pink", "пинк", "розовый"],
+["black", "блэк", "чёрный"],
+["white", "уайт", "белый"],
+["brown", "браун", "коричневый"],
+["big", "биг", "большой"],
+["small", "смо:л", "маленький"],
+["new", "нью:", "новый"],
+["old", "оулд", "старый"],
+["present", "пре́знт", "подарок"],
+["balloon", "бэлу́:н", "воздушный шарик"],
+["cow", "ка́у", "корова"],
+["sheep", "ши:п", "овца"],
+["horse", "хо:с", "лошадь"],
+["goat", "гоут", "коза"],
+["farm", "фа:м", "ферма"],
+["cat", "кэ:т", "кот"],
+["dog", "дог", "собака"],
+["mouse", "ма́ус", "мышь"],
+["duck", "дак", "утка"],
+["rabbit", "рэ́бит", "кролик"],
+["hen", "хэн", "курица"],
+["chick", "чик", "цыплёнок"],
+["tortoise", "то́:тэс", "черепаха"],
+["budgie", "ба́джи", "попугайчик"],
+["bird", "бё:д", "птица"],
+["monkey", "ма́нки", "обезьяна"],
+["tail", "тэйл", "хвост"],
+["wings", "уи́нгз", "крылья"],
+["clever", "клэ́вэ", "умный"],
+["ball", "бо:л", "мяч"],
+["kite", "кайт", "воздушный змей"],
+["doll", "дол", "кукла"],
+["plane", "плэйн", "самолёт"],
+["drum", "драм", "барабан"],
+["guitar", "гита́:", "гитара"],
+["car", "ка:", "машина"],
+["train", "трэйн", "поезд"],
+["teddy bear", "тэ́ди бэ:", "плюшевый мишка"],
+["toy box", "то́й бокс", "ящик с игрушками"],
+["yo-yo", "ё́у-ёу", "йо-йо"],
+["robot", "ро́убот", "робот"],
+["puzzle", "па́зл", "пазл"],
+["it's sunny", "итс са́ни", "солнечно"],
+["it's hot", "итс хот", "жарко"],
+["it's raining", "итс рэ́йнин", "идёт дождь"],
+["jacket", "джа́кит", "куртка"],
+["coat", "коут", "пальто"],
+["shorts", "шо:тс", "шорты"],
+["hat", "хэ:т", "шляпа"],
+["put on", "пут он", "надевать"],
+["take off", "тэйк оф", "снимать"],
+["holiday", "холидэй", "каникулы"],
+["windy", "уи́нди", "ветрено"],
+["cold", "ко́улд", "холодно"],
+["socks", "со́кс", "носки"],
+["jeans", "джи́:нз", "джинсы"],
+["T-shirt", "ти́:шё:т", "футболка"],
+["shoes", "шу́:з", "туфли"],
+["skirt", "скё́т", "юбка"],
+["island", "а́йлэнд", "остров"],
+["magic", "мэ́джик", "волшебный"],
+["flowers", "фла́уэ:з", "цветы"],
+["music", "мью́:зик", "музыка"],
+["summer", "са́мэ", "лето"],
+["autumn", "о́:тэм", "осень"],
+["winter", "уи́нтэ", "зима"],
+["spring", "сприн", "весна"],
+["sun", "са́н", "солнце"],
+["cardboard", "ка́:дбо:д", "картон"],
+["ruler", "ру́:лэ", "линейка"],
+["compasses", "ка́мпэсиз", "циркуль"],
+["watch", "уо́ч", "наручные часы"],
+["beach", "би:ч", "пляж"],
+["cool", "ку:л", "прохладно"],
+["camp", "кэ:мп", "лагерь"],
+["beautiful", "бью́:тифл", "красивый"],
+["warm", "уо́:м", "тепло"]
+].map(function(w){ return { en:w[0], tr:w[1], ru:w[2] }; });
+
+function speak(text) {
+  if (!text) return;
+  if (window.MAVTTS && window.MAVTTS.postMessage) {
+    window.MAVTTS.postMessage(text);
+    return;
+  }
+  if (window.speechSynthesis) {
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.pitch = 1.3; u.rate = 0.8;
+    speechSynthesis.speak(u);
+  }
+}
+
+var COLORS = ['#ffd6a5','#caffbf','#9bf6ff','#bdb2ff','#ffadad','#fdffb6'];
+var field = document.getElementById('playfield');
+var taskEl = document.getElementById('task');
+var fbEl = document.getElementById('fb');
+var scoreEl = document.getElementById('score');
+var levelEl = document.getElementById('level');
+var heartsEl = document.getElementById('hearts');
+var screen = document.getElementById('screen');
+var scrTitle = document.getElementById('scrTitle');
+var scrText = document.getElementById('scrText');
+var startBtn = document.getElementById('startBtn');
+
+var score = 0, lives = 3, balloons = [], current = null;
+var locked = true, running = false, last = 0;
+
+function rnd(n) { return Math.floor(Math.random() * n); }
+function shuffle(a) {
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function levelNum() { return Math.floor(score / 5) + 1; }
+function setFb(cls, t) { fbEl.className = cls; fbEl.textContent = t; }
+function updateHud() {
+  scoreEl.textContent = score;
+  levelEl.textContent = levelNum();
+  heartsEl.textContent = new Array(lives + 1).join('\u2764\uFE0F');
+}
+function clearBalloons() {
+  var old = balloons;
+  balloons = [];
+  old.forEach(function(b) {
+    if (b.el.parentNode) b.el.parentNode.removeChild(b.el);
+  });
+}
+
+function newRound() {
+  clearBalloons();
+  var correct = WORDS[rnd(WORDS.length)];
+  current = correct;
+  taskEl.textContent = correct.ru;
+  var pool = WORDS.filter(function(x) { return x.en !== correct.en; });
+  shuffle(pool);
+  var opts = [correct].concat(pool.slice(0, 3));
+  shuffle(opts);
+  var h = field.clientHeight;
+  var n = opts.length;
+  var base = 26 + (levelNum() - 1) * 7;
+  opts.forEach(function(w, i) {
+    var el = document.createElement('div');
+    el.className = 'balloon';
+    el.textContent = w.en;
+    el.style.background = COLORS[rnd(COLORS.length)];
+    el.style.left = ((i + 0.5) * (100 / n)) + '%';
+    el.style.top = (h + 60) + 'px';
+    el.style.transform = 'translateX(-50%)';
+    field.appendChild(el);
+    var b = { el: el, w: w, correct: w.en === correct.en,
+              y: h + 60, v: base * (0.85 + Math.random() * 0.4),
+              dead: false, inert: false };
+    el.addEventListener('click', function() { tap(b); });
+    balloons.push(b);
+  });
+  locked = false;
+}
+
+function tap(b) {
+  if (locked || b.dead || b.inert) return;
+  if (b.correct) {
+    b.dead = true;
+    score++;
+    updateHud();
+    setFb('ok', 'Верно! ' + b.w.en + ' [' + b.w.tr + '] — ' + b.w.ru);
+    speak(b.w.en);
+    b.el.classList.add('pop');
+    locked = true;
+    setTimeout(function() { if (running) newRound(); }, 900);
+  } else {
+    b.inert = true;
+    b.el.classList.add('bad');
+    b.el.style.pointerEvents = 'none';
+    lives--;
+    updateHud();
+    setFb('err', 'Не то: ' + b.w.en + ' [' + b.w.tr + '] — ' + b.w.ru);
+    if (lives <= 0) gameOver();
+  }
+}
+
+function loop(now) {
+  requestAnimationFrame(loop);
+  var dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  if (!running) return;
+  var escaped = false;
+  balloons.forEach(function(b) {
+    if (b.dead) return;
+    b.y -= b.v * dt;
+    if (b.y < -90) {
+      b.dead = true;
+      if (b.el.parentNode) b.el.parentNode.removeChild(b.el);
+      if (b.correct) escaped = true;
+    } else {
+      b.el.style.top = b.y + 'px';
+    }
+  });
+  if (escaped) {
+    locked = true;
+    lives--;
+    updateHud();
+    setFb('err', 'Улетело: ' + current.en + ' [' + current.tr + '] — ' + current.ru);
+    clearBalloons();
+    if (lives <= 0) { gameOver(); return; }
+    setTimeout(function() { if (running) newRound(); }, 900);
+  }
+}
+
+function gameOver() {
+  running = false;
+  clearBalloons();
+  var best = score;
+  try {
+    var old = parseInt(localStorage.getItem('slovolov2_best') || '0', 10);
+    if (score > old) localStorage.setItem('slovolov2_best', String(score));
+    else best = old;
+  } catch (e) {}
+  scrTitle.textContent = 'Игра окончена!';
+  scrText.innerHTML = 'Очки: <b>' + score + '</b><br>Рекорд: ' + best;
+  startBtn.textContent = 'Играть ещё';
+  screen.classList.remove('hidden');
+}
+
+startBtn.addEventListener('click', function() {
+  score = 0; lives = 3;
+  updateHud();
+  setFb('', '');
+  screen.classList.add('hidden');
+  clearBalloons();
+  running = true;
+  last = performance.now();
+  newRound();
+});
+
+updateHud();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
