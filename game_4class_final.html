@@ -1,72 +1,416 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-store">
-<title>Тренажёр: 2 часть · Spotlight 4 · игра, повторение за год (Spotlight)</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Повторение за год — 4 класс</title>
 <style>
-  body { margin:0; background:#EAF1F8; color:#222; font-family:sans-serif;
-         display:flex; flex-direction:column; align-items:center; min-height:100vh; }
-  h1 { color:#1B5E9E; margin:18px 0 4px; font-size:26px; }
-  .sub { color:#777; margin:0 0 14px; font-size:13px; }
-  .note { background:#FFF3D6; color:#8A6D1A; border-radius:10px; padding:8px 12px;
-          font-size:12px; max-width:700px; margin:0 12px 10px; text-align:center; }
-  .tabs { display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
-          margin-bottom:16px; padding:0 10px; }
-  .tab { background:#D6E6F5; color:#1B5E9E; border:none; border-radius:22px;
-         font-size:15px; padding:9px 18px; font-weight:bold; }
-  .tab.active { background:#1B6CB5; color:#fff; }
-  .card { background:#fff; border-radius:18px; padding:18px 16px;
-          box-shadow:0 2px 10px rgba(0,0,0,0.08);
-          max-width:720px; width:calc(100% - 24px); margin-bottom:32px;
-          box-sizing:border-box; }
-  .hint { color:#555; font-size:13px; text-align:center; margin:2px 0 10px; }
-  .search { width:100%; box-sizing:border-box; border:1px solid #B9CBE0;
-            border-radius:10px; padding:12px 14px; font-size:16px;
-            color:#333; margin-bottom:4px; }
-  .row { display:grid; grid-template-columns:110px 100px 1fr 44px; gap:8px;
-         align-items:center; border-bottom:1px solid #ECEFF3; padding:12px 4px; }
-  .row .en { font-size:17px; font-weight:bold; color:#222; }
-  .row .tr { color:#8E44AD; font-size:15px; }
-  .row .ru { color:#444; font-size:15px; }
-  .spk { width:44px; height:44px; border-radius:50%; border:none;
-         background:#F5A623; font-size:20px; flex-shrink:0; }
-  .spk:active { background:#FFC14D; }
-  .center { text-align:center; }
-  .enbig { font-size:38px; font-weight:bold; color:#1B5E9E; }
-  .trbig { font-size:18px; color:#8E44AD; margin-top:4px; }
-  .rubig { font-size:17px; color:#333; margin-top:10px; line-height:1.45; }
-  .btnrow { display:flex; gap:10px; justify-content:center; margin-top:18px; }
-  .btn { background:#1B6CB5; border:none; color:#fff; font-weight:bold;
-         font-size:16px; padding:12px 22px; border-radius:12px; }
-  .btn.gold { background:#F5A623; color:#fff; }
-  .btn:active { filter:brightness(1.15); }
-  .opts { display:flex; flex-direction:column; gap:10px; margin-top:14px; }
-  .opt { background:#D6E6F5; border:none; color:#1B5E9E; font-size:17px;
-         font-weight:bold; padding:14px; border-radius:12px; text-align:center; }
-  .opt:active { background:#1B6CB5; color:#fff; }
-  .fb { font-size:15px; margin-top:12px; min-height:22px; text-align:center; }
-  .fb.ok { color:#1E8E4E; }
-  .fb.err { color:#C43E3E; }
-  .score { color:#F5A623; font-size:14px; margin-top:8px; text-align:center; }
-  input[type=text].typein { background:#fff; border:2px solid #1B6CB5;
-        border-radius:10px; color:#222; font-size:20px; padding:12px;
-        width:240px; text-align:center; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; padding: 12px; background: #eaf2fb; font-family: 'Segoe UI', Arial, sans-serif; color: #222; text-align: center; }
+h1 { color: #1668c1; font-size: 1.5em; margin: 2px 0 4px; }
+.meta { color: #8a94a6; font-size: .9em; margin: 0 0 6px; }
+.hud { display: flex; justify-content: center; gap: 18px; font-weight: 600; margin-bottom: 6px; }
+.hearts { color: #e74c3c; }
+#task { background: #fff; border-radius: 14px; box-shadow: 0 2px 8px rgba(30,60,120,.08); display: inline-block; padding: 8px 24px; font-size: 1.35em; font-weight: 700; color: #333; margin-bottom: 6px; }
+#playfield { position: relative; height: calc(100vh - 170px); min-height: 240px; max-width: 760px; margin: 0 auto; background: linear-gradient(#dcedff, #eaf2fb); border-radius: 16px; overflow: hidden; }
+.balloon { position: absolute; color: #7a4a00; border-radius: 22px; padding: 12px 18px; font-weight: 700; font-size: 1.05em; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,.12); user-select: none; white-space: nowrap; transition: transform .3s, opacity .3s; }
+.balloon.pop { transform: translateX(-50%) scale(1.4); opacity: 0; }
+.balloon.bad { background: #f9d7d7 !important; color: #c0392b !important; animation: shake .3s; }
+@keyframes shake { 0% { margin-left: 0; } 25% { margin-left: -6px; } 75% { margin-left: 6px; } 100% { margin-left: 0; } }
+#fb { min-height: 1.6em; font-weight: 600; margin-top: 6px; }
+#fb.ok { color: #2e7d32; }
+#fb.err { color: #c0392b; }
+.screen { position: absolute; inset: 0; background: rgba(234,242,251,.97); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; z-index: 5; padding: 20px; }
+.big { font-size: 2em; font-weight: 700; color: #1668c1; }
+.btn { background: #1668c1; color: #fff; border: none; border-radius: 10px; padding: 14px 30px; font-size: 1.1em; font-weight: 600; cursor: pointer; font-family: inherit; }
+.hidden { display: none; }
 </style>
 </head>
 <body>
 <h1>Повторение за год</h1>
-<p class="sub">2 часть · Spotlight 4 · игра, повторение за год</p>
-<div class="note">Повторяем лексику всех модулей 4 класса.</div>
-<div class="tabs" id="tabs"></div>
-<div class="card" id="card"></div>
-
+<p class="meta">4 класс · весь год · Spotlight · 364 слов</p>
+<div class="hud">
+  <span>Очки: <span id="score">0</span></span>
+  <span>Ур. <span id="level">1</span></span>
+  <span class="hearts" id="hearts"></span>
+</div>
+<div id="task">—</div>
+<div id="playfield">
+  <div class="screen" id="screen">
+    <div class="big" id="scrTitle">Ловец слов</div>
+    <div id="scrText">Сверху — русский перевод.<br>Лови шарик с английским словом!<br>Промах и улетевший шарик отнимают жизнь.</div>
+    <button class="btn" id="startBtn">Начать игру</button>
+  </div>
+</div>
+<div id="fb"></div>
 <script>
-// ==== СЛОВА: [английский, транскрипция, перевод] ====
-var WORDS = [["went", "wэнт", "пошёл"], ["saw", "со:", "видел"], ["ate", "эйт", "ел"], ["drank", "дрэ́нк", "пил"], ["took", "тук", "взял"], ["made", "мэйд", "сделал"], ["came", "кэйм", "пришёл"], ["had", "хэд", "имел"], ["did", "дид", "сделал"], ["got", "гот", "получил"], ["drew", "дру:", "рисовал"], ["sang", "сэ:нг", "пел"], ["left", "лэфт", "ушёл"], ["wrote", "роут", "писал"], ["bought", "бо:т", "купил"], ["gave", "гэйв", "дал"], ["swam", "свэм", "плавал"], ["rode", "роуд", "ехал верхом"], ["wore", "уо:", "носил"], ["ran", "рэ:н", "бежал"], ["pretty", "при́ти", "красивая"], ["shy", "шай", "застенчивый"], ["strong", "стронг", "сильный"], ["kind", "кайнд", "добрый"], ["quiet", "куа́йэт", "тихий"], ["brave", "брэйв", "смелый"], ["loud", "лауд", "громкий"], ["clever", "клэ́вэ", "умный"], ["gentle", "джэ́нтл", "нежный"], ["naughty", "но:ти", "непослушный"], ["the best", "зэ бэст", "самый лучший"], ["the biggest", "зэ би́гист", "самый большой"], ["the smallest", "зэ смо́:лист", "самый маленький"], ["the longest", "зэ ло́нглист", "самый длинный"], ["the shortest", "зэ шо́:тист", "самый короткий"], ["the tallest", "зэ то́:лист", "самый высокий"], ["the fastest", "зэ фа́стист", "самый быстрый"], ["the strongest", "зэ стро́нгист", "самый сильный"], ["the funniest", "зэ фэ́ниист", "самый смешной"], ["the oldest", "зэ о́улдист", "самый старый"], ["sea", "си:", "море"], ["tea", "ти:", "чай"], ["eat", "и:т", "есть"], ["read", "ри:д", "читать"], ["team", "ти:м", "команда"], ["straw", "стро:", "соломинка"], ["paw", "по:", "лапа"], ["new", "нью:", "новый"], ["chew", "чу:", "жевать"], ["flew", "флю:", "летел"], ["fool", "фу:л", "простофиля"], ["joke", "джоук", "шутка"], ["trick", "трик", "розыгрыш"], ["silly", "си́ли", "глупый"], ["laugh", "ла:ф", "смеяться"], ["smile", "смайл", "улыбаться"], ["shout", "шаут", "кричать"], ["celebrate", "се́либрэйт", "праздновать"], ["soldier", "со́улджэ", "солдатик"], ["drum", "драм", "барабан"], ["march", "ма:ч", "маршировать"], ["band", "бэ:нд", "оркестр"], ["window", "уи́ндоу", "окно"], ["garden", "га:дэн", "сад"], ["dance", "да:нс", "танцевать"], ["catch", "кэч", "ловить"], ["fall", "фо:л", "падать"], ["yesterday", "йэ́стэдэй", "вчера"], ["tomorrow", "тумо́роу", "завтра"], ["weekend", "уи́кэнд", "выходные"], ["holiday", "хо́лэдэй", "праздник, каникулы"], ["birthday", "бё:здэй", "день рождения"], ["present", "прэ́зэнт", "подарок"], ["card", "ка:д", "открытка"], ["cake", "кэйк", "торт"], ["candle", "кэ́ндл", "свеча"], ["party", "па:ти", "вечеринка"], ["sing", "синг", "петь"], ["friend", "фрэнд", "друг"], ["happy", "хэ́пи", "счастливый"], ["Russia", "Ра́ша", "Россия"], ["England", "И́нглэнд", "Англия"], ["France", "фрэ:нс", "Франция"], ["Italy", "И́тэли", "Италия"], ["Spain", "спэйн", "Испания"], ["Egypt", "и:джипт", "Египет"], ["Australia", "острэ́йлиэ", "Австралия"], ["Moscow", "мо́скоу", "Москва"], ["London", "Лэ́ндэн", "Лондон"], ["Paris", "пэ́рис", "Париж"], ["Rome", "роум", "Рим"], ["Madrid", "мадри́д", "Мадрид"], ["travel", "трэ́вл", "путешествовать"], ["suitcase", "сюткэйс", "чемодан"], ["ticket", "ти́кит", "билет"], ["plane", "плэйн", "самолёт"], ["train", "трэйн", "поезд"], ["boat", "боут", "лодка"], ["beach", "би:ч", "пляж"], ["hotel", "хоутэ́л", "отель"], ["map", "мэ:п", "карта"], ["museum", "мьюзи́эм", "музей"], ["cinema", "си́нэмэ", "кинотеатр"], ["circus", "сё:кэс", "цирк"], ["park", "па:к", "парк"], ["shop", "шоп", "магазин"], ["street", "стри:т", "улица"], ["square", "сквэа", "площадь"], ["library", "ла́йбрэри", "библиотека"], ["sunglasses", "сАнглэ́сиз", "солнечные очки"], ["swimsuit", "суи́мсют", "купальник"], ["hat", "хэт", "шляпа"], ["T-shirt", "ти шё:т", "футболка"], ["shorts", "шо:тс", "шорты"], ["sandals", "сэ́ндэлз", "сандалии"], ["camera", "кэ́мэрэ", "фотоаппарат"], ["umbrella", "амбрэ́лэ", "зонт"], ["towel", "та́уэл", "полотенце"], ["bag", "бэ:г", "сумка"], ["tent", "тэнт", "палатка"], ["boots", "бу:тс", "ботинки"], ["flippers", "фли́пэз", "ласты"], ["torch", "то:ч", "фонарик"], ["kite", "кайт", "воздушный змей"], ["rope", "роуп", "верёвка"], ["helmet", "хэ́лмит", "шлем"], ["backpack", "бэ́кпэк", "рюкзак"], ["compass", "ка́мпэс", "компас"], ["soap", "соуп", "мыло"], ["book", "бук", "книга"], ["cook", "кук", "готовить"], ["foot", "фут", "ступня"], ["good", "гуд", "хороший"], ["look", "лук", "смотреть"], ["moon", "му:н", "луна"], ["spoon", "спу:н", "ложка"], ["food", "фу:д", "еда"], ["room", "ру:м", "комната"], ["zoo", "зу:", "зоопарк"], ["Black Sea", "блэк си:", "Чёрное море"], ["mountains", "ма́унтинз", "горы"], ["forest", "фо́рист", "лес"], ["river", "ри́вэ", "река"], ["lake", "лэйк", "озеро"], ["island", "а́йлэнд", "остров"], ["camping", "кэ́мпинг", "кемпинг"], ["fishing", "фи́шинг", "рыбалка"], ["summer", "са́мэ", "лето"], ["winter", "уи́нтэ", "зима"], ["hot", "хот", "жаркий"], ["cold", "коулд", "холодный"], ["sunny", "са́ни", "солнечный"], ["rainy", "рэ́йни", "дождливый"], ["swim", "суим", "плавать"], ["play", "плэй", "играть"], ["visit", "ви́зит", "посещать"], ["sand", "сэ:нд", "песок"], ["sun", "сан", "солнце"], ["wind", "уинд", "ветер"], ["mother", "ма́зэ", "мама"], ["father", "фа:зэ", "папа"], ["sister", "си́стэ", "сестра"], ["brother", "брэ́зэ", "брат"], ["grandma", "грэ́ндма:", "бабушка"], ["grandpa", "грэ́ндпа:", "дедушка"], ["uncle", "А́нкл", "дядя"], ["aunt", "а:нт", "тётя"], ["cousin", "ка́зэн", "двоюродный брат/сестра"], ["baby", "бэ́йби", "малыш"], ["tall", "то:л", "высокий"], ["slim", "слим", "стройный"], ["plump", "пламп", "полный"], ["hair", "хээ", "волосы"], ["eyes", "айз", "глаза"], ["nose", "ноуз", "нос"], ["ears", "иэз", "уши"], ["mouth", "маус", "рот"], ["face", "фэйс", "лицо"], ["friendly", "фрэ́ндли", "дружелюбный"], ["funny", "фэ́ни", "забавный"], ["best friend", "бэст фрэнд", "лучший друг"], ["watch", "вотч", "наручные часы"], ["gloves", "главз", "перчатки"], ["scarf", "ска:ф", "шарф"], ["guitar", "гита:р", "гитара"], ["radio", "рэ́йдиоу", "радио"], ["teddy bear", "тэ́ди бээ", "мишка"], ["doll", "дол", "кукла"], ["ball", "бо:л", "мяч"], ["robot", "ро́убот", "робот"], ["puzzle", "па́зл", "головоломка"], ["paint", "пэйнт", "краски"], ["brush", "браш", "кисточка"], ["baker", "бэ́йкэ", "пекарь"], ["mechanic", "мэкэ́ник", "механик"], ["postman", "по́устмэн", "почтальон"], ["doctor", "до́ктэ", "врач"], ["nurse", "нё:с", "медсестра"], ["teacher", "ти:чэ", "учитель"], ["driver", "дра́йвэ", "водитель"], ["waiter", "уэ́йтэ", "официант"], ["farmer", "фа:мэ", "фермер"], ["clown", "клаун", "клоун"], ["vet", "вет", "ветеринар"], ["hospital", "хо́спитл", "больница"], ["bakery", "бэ́йкэри", "пекарня"], ["cafe", "кэфэ́й", "кафе"], ["always", "о:луэйз", "всегда"], ["usually", "ю:жуэли", "обычно"], ["often", "офэн", "часто"], ["sometimes", "самтаймз", "иногда"], ["never", "нэ́вэ", "никогда"], ["o'clock", "экло́к", "ровно (час)"], ["half past", "ха:ф па:ст", "половина (часа)"], ["quarter past", "кво́тэ па:ст", "четверть (после)"], ["wake up", "уэйк ап", "просыпаться"], ["get dressed", "гет дрест", "одеваться"], ["have breakfast", "хэв брэкфэст", "завтракать"], ["do homework", "ду: хо́умуёк", "делать уроки"], ["water the flowers", "во:тэ зэ фла́уэз", "поливать цветы"], ["watch TV", "вотч ти ви:", "смотреть телевизор"], ["go to bed", "гоу ту бэд", "ложиться спать"], ["bread", "брэд", "хлеб"], ["cheese", "чи:з", "сыр"], ["butter", "ба́тэ", "масло"], ["milk", "милк", "молоко"], ["eggs", "эгз", "яйца"], ["chicken", "чи́кин", "курица"], ["rice", "райс", "рис"], ["pasta", "пэ́стэ", "макароны"], ["potatoes", "патэ́йтоуз", "картофель"], ["tomatoes", "тома́:тоуз", "помидоры"], ["carrots", "кэ́ротс", "морковь"], ["apples", "э́плз", "яблоки"], ["bananas", "бана́:нэз", "бананы"], ["oranges", "о́ринджиз", "апельсины"], ["juice", "джус", "сок"], ["water", "во:тэ", "вода"], ["sweets", "суи́тс", "конфеты"], ["chocolate", "чо́клит", "шоколад"], ["ice cream", "айс кри:м", "мороженое"], ["pizza", "пи:цэ", "пицца"], ["burger", "бё:гэ", "бургер"], ["sandwich", "сэ́нвидж", "сэндвич"], ["lemonade", "лэмэнэ́йд", "лимонад"], ["menu", "мэнью:", "меню"], ["giraffe", "джира:ф", "жираф"], ["monkey", "ма́нки", "обезьяна"], ["elephant", "э́лифэнт", "слон"], ["crocodile", "кре́кэдайл", "крокодил"], ["hippo", "хи́поу", "бегемот"], ["tiger", "та́йгэ", "тигр"], ["lion", "ла́йэн", "лев"], ["penguin", "пэ́нгвин", "пингвин"], ["seal", "си:л", "тюлень"], ["parrot", "пэ́рэт", "попугай"], ["snake", "снэйк", "змея"], ["tail", "тэйл", "хвост"], ["beak", "би:к", "клюв"], ["fur", "фё:", "шерсть"], ["feathers", "фэ́зэз", "перья"], ["wings", "уингз", "крылья"], ["cage", "кэйдж", "клетка"], ["keeper", "ки:пэ", "смотритель"], ["fast", "фа:ст", "быстрый"], ["slow", "слоу", "медленный"], ["big", "биг", "большой"], ["small", "смо:л", "маленький"], ["insect", "и́нсэкт", "насекомое"], ["ant", "э:нт", "муравей"], ["bee", "би:", "пчела"], ["ladybird", "лэ́йдибё:д", "божья коровка"], ["first", "фё:ст", "первый"], ["second", "се́кэнд", "второй"], ["third", "фё:д", "третий"], ["fourth", "фо:т", "четвёртый"], ["fifth", "фифт", "пятый"], ["January", "джа́ньюэри", "январь"], ["February", "фэ́бруэри", "февраль"], ["April", "э́йприл", "апрель"], ["May", "мэй", "май"], ["June", "джун", "июнь"], ["July", "джюла́й", "июль"], ["August", "о:гэст", "август"], ["September", "сэптэ́мбэ", "сентябрь"], ["October", "октэ́убэ", "октябрь"], ["November", "ноувэ́мбэ", "ноябрь"], ["December", "дисэ́мбэ", "декабрь"], ["Monday", "ма́ндэй", "понедельник"], ["Tuesday", "тью:здэй", "вторник"], ["Wednesday", "уэ́нздэй", "среда"], ["Thursday", "фё:здэй", "четверг"], ["Friday", "фрэ́йдэй", "пятница"], ["Saturday", "сэ́тэдэй", "суббота"], ["Sunday", "са́ндэй", "воскресенье"], ["sad", "сэ:д", "грустный"], ["bored", "бо:д", "скучающий"], ["angry", "э́нгри", "злой"], ["scared", "скээд", "испуганный"], ["tired", "та́иэд", "уставший"], ["hungry", "ха́нгри", "голодный"], ["thirsty", "фё:сти", "жаждущий"], ["was", "воз", "был"], ["were", "уё:", "были"], ["hare", "хээ", "заяц"], ["porridge", "по́ридж", "каша"], ["bed", "бэд", "кровать"], ["chair", "чээ", "стул"], ["bear", "бээ", "медведь"], ["soup", "су:п", "суп"], ["fairy", "фэ́эри", "фея"], ["magic", "мэ́джик", "волшебство"], ["prince", "принс", "принц"], ["princess", "принсэс", "принцесса"], ["king", "кинг", "король"], ["queen", "куин", "королева"]].map(function(w){ return { en:w[0], tr:w[1], ru:w[2], say:w[0] }; });
-
-var N_QUEST = 10; // вопросов в одной сессии
+var WORDS = [
+["welcome back", "уэ́лкэм бэк", "с возвращением"],
+["uncle", "а́нкл", "дядя"],
+["aunt", "а:нт", "тётя"],
+["cousin", "ка́зн", "двоюродный брат, сестра"],
+["present", "пре́знт", "подарок"],
+["sweet", "сви:т", "конфета"],
+["balloon", "бэлу́:н", "шарик"],
+["invite", "инва́йт", "приглашать"],
+["weekend", "уи:кэ́нд", "выходные"],
+["again", "эгэ́н", "снова"],
+["tall", "то:л", "высокий"],
+["slim", "слим", "стройный"],
+["fair hair", "фэ: хэ:", "светлые волосы"],
+["dark hair", "да:к хэ:", "тёмные волосы"],
+["glasses", "гла:сиз", "очки"],
+["moustache", "мэста:ш", "усы"],
+["beard", "би:д", "борода"],
+["young", "янг", "молодой"],
+["old", "оулд", "старый"],
+["vet", "вет", "ветеринар"],
+["pet", "пет", "домашнее животное"],
+["Australia", "острэ́йлиэ", "Австралия"],
+["camera", "кэ́мрэ", "фотокамера"],
+["mobile phone", "мо́убайл фо́ун", "мобильный телефон"],
+["watch", "уо́ч", "наручные часы"],
+["diary", "да́иэри", "дневник"],
+["umbrella", "амбрэ́лэ", "зонт"],
+["hairbrush", "хэ:бра́ш", "расчёска"],
+["teddy bear", "тэ́ди бэ:", "мишка"],
+["in", "ин", "в"],
+["on", "он", "на"],
+["under", "а́ндэ", "под"],
+["behind", "биха́йнд", "за, позади"],
+["next to", "нэкст ту", "рядом с"],
+["in front of", "ин франт ов", "перед"],
+["between", "битви́:н", "между"],
+["above", "эба́в", "над"],
+["garden", "га:дн", "сад"],
+["park", "па:к", "парк"],
+["horse", "ho:с", "лошадь"],
+["tortoise", "то:тэс", "черепаха"],
+["morning", "мо:нин", "утро"],
+["football", "футбо:л", "футбол"],
+["skiing", "ски:инг", "катание на лыжах"],
+["sailing", "сэ́йлинг", "парусный спорт"],
+["diving", "да́йвинг", "ныряние"],
+["fishing", "фи́шинг", "рыбалка"],
+["dancing", "да:нсинг", "танцы"],
+["painting", "пэ́йнтинг", "рисование"],
+["best friend", "бест фрэнд", "лучший друг"],
+["plump", "пламп", "пухлый"],
+["kind", "кайнд", "добрый"],
+["brave", "брэ́йв", "смелый"],
+["funny", "фа́ни", "смешной"],
+["soccer", "со́кэ", "футбол (амер.)"],
+["thirty", "сё:ти", "тридцать"],
+["forty", "фо:ти", "сорок"],
+["fifty", "фи́фти", "пятьдесят"],
+["sixty", "си́ксти", "шестьдесят"],
+["seventy", "сэ́внти", "семьдесят"],
+["eighty", "э́йти", "восемьдесят"],
+["ninety", "на́йнти", "девяносто"],
+["a hundred", "э ха́ндрэд", "сто"],
+["hospital", "хо́спитл", "больница"],
+["cinema", "си́нэмэ", "кинотеатр"],
+["cafe", "кэ́фэ", "кафе"],
+["zoo", "зу:", "зоопарк"],
+["shop", "шоп", "магазин"],
+["library", "ла́йбрэри", "библиотека"],
+["bakery", "бэ́йкэри", "пекарня"],
+["garage", "гэра́ж", "гараж"],
+["post office", "по́уст о́фис", "почта"],
+["postman", "по́устмэн", "почтальон"],
+["nurse", "нё:с", "медсестра"],
+["doctor", "до́ктэ", "врач"],
+["dentist", "дэ́нтист", "стоматолог"],
+["waiter", "уэ́йтэ", "официант"],
+["pilot", "па́йлэт", "пилот"],
+["clown", "кла́ун", "клоун"],
+["firefighter", "фа́иэфа́йтэ", "пожарный"],
+["zoo keeper", "зу: ки:пэ", "служитель зоопарка"],
+["always", "о:луэз", "всегда"],
+["usually", "ю:жуэли", "обычно"],
+["often", "о́фн", "часто"],
+["sometimes", "са́мтаимз", "иногда"],
+["never", "нэ́вэ", "никогда"],
+["o'clock", "э кло́к", "ровно (о времени)"],
+["quarter past", "куо́тэ па:ст", "четверть (после)"],
+["half past", "ха:ф па:ст", "половина (после)"],
+["basketball", "ба:скитбо:л", "баскетбол"],
+["tennis", "тэ́нис", "теннис"],
+["volleyball", "во́либо:л", "волейбол"],
+["hockey", "хо́ки", "хоккей"],
+["wake up", "уэ́йк ап", "просыпаться"],
+["get up", "гэт ап", "вставать"],
+["have breakfast", "хэв брэкфэст", "завтракать"],
+["brush teeth", "браш ти:с", "чистить зубы"],
+["go to school", "го́у ту ску:л", "идти в школу"],
+["have lunch", "хэв ланч", "обедать"],
+["do homework", "ду хо́умуок", "делать уроки"],
+["water the flowers", "во:тэ зэ фла́уэз", "поливать цветы"],
+["have dinner", "хэв ди́нэ", "ужинать"],
+["go to bed", "го́у ту бэд", "ложиться спать"],
+["wash face", "уош фэйс", "умываться"],
+["feed", "фи:д", "кормить"],
+["polite", "пэла́йт", "вежливый"],
+["wear", "уэ:", "носить"],
+["uniform", "ю:нифо:м", "форма"],
+["canteen", "кэнти:н", "столовая"],
+["bird", "бё:д", "птица"],
+["girl", "гё:л", "девочка"],
+["skirt", "скё:т", "юбка"],
+["shirt", "шё:т", "рубашка"],
+["purse", "пё:с", "кошелёк"],
+["brother", "бра:зэ", "брат"],
+["sister", "си́стэ", "сестра"],
+["computer", "кэмпью́:тэ", "компьютер"],
+["chocolate", "чо́клит", "шоколад"],
+["cake", "кэйк", "торт"],
+["biscuit", "би́скит", "печенье"],
+["ice cream", "айс кри:м", "мороженое"],
+["pizza", "пи:цэ", "пицца"],
+["chips", "чипс", "чипсы"],
+["hamburger", "хэ́мбё:гэ", "гамбургер"],
+["sweets", "суи́тс", "конфеты"],
+["lunch", "ланч", "обед"],
+["dinner", "ди́нэ", "ужин"],
+["soup", "су:п", "суп"],
+["salad", "сэ́лэд", "салат"],
+["chicken", "чи́кн", "курица"],
+["fish", "фиш", "рыба"],
+["rice", "райс", "рис"],
+["pasta", "па́стэ", "макароны"],
+["vegetables", "вэджтэ́блз", "овощи"],
+["fruit", "фру:т", "фрукты"],
+["bread", "брэд", "хлеб"],
+["butter", "ба́тэ", "масло"],
+["cheese", "чи:з", "сыр"],
+["eggs", "эгз", "яйца"],
+["tomato", "тэмэ́:тоу", "помидор"],
+["potato", "пэтэ́:тоу", "картофель"],
+["milk", "милк", "молоко"],
+["juice", "джу:с", "сок"],
+["water", "во:тэ", "вода"],
+["lemonade", "лэмэнэ́йд", "лимонад"],
+["milkshake", "ми́лкшэйк", "молочный коктейль"],
+["hot chocolate", "хот чо́клит", "горячий шоколад"],
+["menu", "мэнью:", "меню"],
+["order", "о:дэ", "заказ"],
+["tasty", "тэ́йсти", "вкусный"],
+["delicious", "дили́шэс", "очень вкусный"],
+["hungry", "ха́нги", "голодный"],
+["thirsty", "сё:сти", "хочет пить"],
+["full", "фул", "сытый"],
+["healthy", "хэ́лси", "здоровый"],
+["vitamins", "ва́йтэмнз", "витамины"],
+["apple", "э́пл", "яблоко"],
+["orange", "о́риндж", "апельсин"],
+["banana", "бэна́:нэ", "банан"],
+["pear", "пэ:", "груша"],
+["grape", "грэйп", "виноград"],
+["cherry", "чэ́ри", "вишня"],
+["sugar", "шу:гэ", "сахар"],
+["salt", "со:лт", "соль"],
+["pepper", "пэ́пэ", "перец"],
+["sandwich", "сэ́нвич", "бутерброд"],
+["tiger", "та́йгэ", "тигр"],
+["lion", "ла́эн", "лев"],
+["elephant", "э́лифэнт", "слон"],
+["monkey", "ма́нки", "обезьяна"],
+["giraffe", "джира:ф", "жираф"],
+["hippo", "хи́поу", "бегемот"],
+["rhino", "ра́йноу", "носорог"],
+["zebra", "зэ́брэ", "зебра"],
+["kangaroo", "кэнгуру́:", "кенгуру"],
+["penguin", "пэ́нгун", "пингвин"],
+["seal", "си:л", "тюлень"],
+["wolf", "вулф", "волк"],
+["fox", "фокс", "лиса"],
+["bear", "бэ:", "медведь"],
+["owl", "аул", "сова"],
+["mouse", "ма́ус", "мышь"],
+["hare", "хэ:", "заяц"],
+["deer", "ди:", "олень"],
+["cheetah", "чи:тэ", "гепард"],
+["tail", "тэйл", "хвост"],
+["beak", "би:к", "клюв"],
+["wing", "уинг", "крыло"],
+["feather", "фэ́зэ", "перо"],
+["fur", "фё:", "шерсть"],
+["paw", "по:", "лапа"],
+["trunk", "транк", "хобот"],
+["horn", "ho:н", "рог"],
+["fast", "фа:ст", "быстрый"],
+["faster", "фа:стэ", "быстрее"],
+["bigger", "би́гэ", "больше"],
+["smaller", "смо:лэ", "меньше"],
+["longer", "ло́нгэ", "длиннее"],
+["stronger", "стро́нгэ", "сильнее"],
+["taller", "то:лэ", "выше"],
+["heavier", "хэ́виэ", "тяжелее"],
+["slow", "сла́у", "медленный"],
+["slower", "сла́уэ", "медленнее"],
+["dangerous", "дэйнджрэс", "опасный"],
+["keeper", "ки:пэ", "смотритель"],
+["cage", "кэйдж", "клетка"],
+["ticket", "ти́кит", "билет"],
+["guest", "гэст", "гость"],
+["visit", "ви́зит", "посещать"],
+["ant", "э́нт", "муравей"],
+["bee", "би:", "пчела"],
+["beetle", "би:тл", "жук"],
+["butterfly", "ба́тэфлай", "бабочка"],
+["ladybird", "лэ́йдибё:д", "божья коровка"],
+["dragonfly", "дрэ́гэнфлай", "стрекоза"],
+["grasshopper", "гра:схо́пэ", "кузнечик"],
+["insect", "и́нсэкт", "насекомое"],
+["first", "фё:ст", "первый"],
+["second", "сэ́кэнд", "второй"],
+["third", "сё:д", "третий"],
+["fourth", "фо:с", "четвёртый"],
+["fifth", "фифс", "пятый"],
+["sixth", "сикс", "шестой"],
+["seventh", "сэ́внс", "седьмой"],
+["eighth", "эйтс", "восьмой"],
+["ninth", "найнс", "девятый"],
+["tenth", "тэнс", "десятый"],
+["eleventh", "илэ́внс", "одиннадцатый"],
+["twelfth", "туэ́лфс", "двенадцатый"],
+["twentieth", "туэ́нтиэс", "двадцатый"],
+["was", "уо́з", "был, была"],
+["were", "уо:", "были"],
+["yesterday", "йэ́стэдэй", "вчера"],
+["ago", "эго́у", "тому назад"],
+["last week", "ла:ст уи:к", "на прошлой неделе"],
+["sad", "сэ:д", "грустный"],
+["bored", "бо:д", "скучающий"],
+["angry", "э́нгри", "злой"],
+["scared", "скэ:д", "испуганный"],
+["tired", "та́ед", "усталый"],
+["worried", "уа́рид", "обеспокоенный"],
+["January", "джа́ньюэри", "январь"],
+["February", "фэ́брюэри", "февраль"],
+["March", "ма:ч", "март"],
+["April", "э́йпрл", "апрель"],
+["May", "мэй", "май"],
+["June", "джун", "июнь"],
+["July", "джюла́й", "июль"],
+["August", "о:гэст", "август"],
+["September", "сэптэ́мбэ", "сентябрь"],
+["October", "октэ́убэ", "октябрь"],
+["November", "новэ́мбэ", "ноябрь"],
+["December", "дисэ́мбэ", "декабрь"],
+["month", "манс", "месяц"],
+["date", "дэйт", "дата"],
+["birthday", "бё:сдэй", "день рождения"],
+["race", "рэ́йс", "гонка"],
+["finish", "фи́ниш", "финиш"],
+["winner", "уи́нэ", "победитель"],
+["fairy tale", "фэ́ри тэйл", "сказка"],
+["once upon a time", "уа́нс эпо́н э та́йм", "давным-давно"],
+["prince", "при́нс", "принц"],
+["princess", "принсэ́с", "принцесса"],
+["king", "кинг", "король"],
+["queen", "куи:н", "королева"],
+["castle", "ка:сл", "замок"],
+["giant", "джа́йэнт", "великан"],
+["porridge", "по́ридж", "каша"],
+["beanstalk", "би:нсто:к", "бобовый стебель"],
+["cow", "ка́у", "корова"],
+["bean", "би:н", "боб"],
+["pot", "пот", "горшок"],
+["magic", "мэ́джик", "волшебство"],
+["kitten", "ки́тн", "котёнок"],
+["bark", "ба:к", "лаять"],
+["moon", "му:н", "луна"],
+["mystery", "ми́стэри", "тайна"],
+["puppet", "па́пэт", "кукла-марионетка"],
+["toy soldier", "то́й со́уджэ", "игрушечный солдатик"],
+["box", "бокс", "коробка"],
+["night", "найт", "ночь"],
+["dream", "дри:м", "сон, мечта"],
+["went", "уэнт", "пошёл (go)"],
+["saw", "со:", "увидел (see)"],
+["ate", "эйт", "съел (eat)"],
+["drank", "дрэнк", "выпил (drink)"],
+["took", "тук", "взял (take)"],
+["made", "мэйд", "сделал (make)"],
+["came", "кэйм", "пришёл (come)"],
+["gave", "гэйв", "дал (give)"],
+["had", "хэ́д", "имел (have)"],
+["did", "дид", "сделал (do)"],
+["bought", "бо:т", "купил (buy)"],
+["swam", "суэм", "плавал (swim)"],
+["rode", "ро́уд", "ехал верхом (ride)"],
+["sang", "сэнг", "пел (sing)"],
+["wrote", "ро́ут", "написал (write)"],
+["drew", "дру:", "нарисовал (draw)"],
+["left", "лэ́фт", "ушёл, оставил (leave)"],
+["found", "фа́унд", "нашёл (find)"],
+["said", "сэд", "сказал (say)"],
+["shy", "шай", "застенчивый"],
+["quiet", "уа́иэт", "тихий"],
+["clever", "клэ́вэ", "умный"],
+["naughty", "но:ти", "непослушный"],
+["friendly", "фрэндли", "дружелюбный"],
+["curious", "кью́риэс", "любопытный"],
+["the best", "зэ бест", "самый лучший"],
+["the worst", "зэ уё:ст", "самый худший"],
+["the biggest", "зэ би́гист", "самый большой"],
+["the smallest", "зэ смо́:лист", "самый маленький"],
+["the fastest", "зэ фа́стист", "самый быстрый"],
+["the tallest", "зэ то́:лист", "самый высокий"],
+["the funniest", "зэ фа́ниист", "самый смешной"],
+["joke", "джа́ук", "шутка"],
+["trick", "трик", "розыгрыш"],
+["April Fools' Day", "эйпрл фу́лз дэй", "День смеха"],
+["photo", "фо́утэу", "фотография"],
+["Russia", "ра́шэ", "Россия"],
+["Moscow", "мо́скау", "Москва"],
+["the UK", "зэ ю:кэ́й", "Великобритания"],
+["London", "ла́ндэн", "Лондон"],
+["the USA", "зэ ю: эс э́й", "США"],
+["Washington", "во́шингтн", "Вашингтон"],
+["Canberra", "кэ́нбэрэ", "Канберра"],
+["Germany", "джё:мэни", "Германия"],
+["Berlin", "бё:ли́н", "Берлин"],
+["France", "фра:нс", "Франция"],
+["Paris", "пэ́рис", "Париж"],
+["Italy", "и́тэли", "Италия"],
+["Rome", "ро́ум", "Рим"],
+["Egypt", "и:джипт", "Египет"],
+["trip", "трип", "поездка"],
+["journey", "джё:ни", "путешествие"],
+["plane", "плэйн", "самолёт"],
+["train", "трэйн", "поезд"],
+["suitcase", "су́:ткейс", "чемодан"],
+["passport", "па:спо:т", "паспорт"],
+["hotel", "хоутэ́л", "отель"],
+["airport", "э:по:т", "аэропорт"],
+["holiday", "хо́лидэй", "каникулы, праздник"],
+["beach", "би:ч", "пляж"],
+["sea", "си:", "море"],
+["sun", "сан", "солнце"],
+["sandcastle", "сэ́ндка:сл", "замок из песка"],
+["tent", "тэнт", "палатка"],
+["boots", "бу:тс", "ботинки"],
+["flippers", "фли́пэз", "ласты"],
+["torch", "то:ч", "фонарик"],
+["kite", "кайт", "воздушный змей"],
+["compass", "ка́мпэс", "компас"],
+["map", "мэп", "карта"],
+["sleeping bag", "сли:пинг бэг", "спальный мешок"],
+["rucksack", "ра́ксэк", "рюкзак"],
+["museum", "мьюзи́эм", "музей"],
+["circus", "сё:кэс", "цирк"],
+["theatre", "си́этэ", "театр"],
+["square", "сквэ:", "площадь"],
+["street", "стри:т", "улица"],
+["bridge", "бридж", "мост"],
+["tower", "та́уэ", "башня"],
+["will", "уил", "будет (всп. глагол)"],
+["won't", "уо́унт", "не будет (won't)"],
+["tomorrow", "тэморо́у", "завтра"]
+].map(function(w){ return { en:w[0], tr:w[1], ru:w[2] }; });
 
 function speak(text) {
   if (!text) return;
@@ -75,250 +419,158 @@ function speak(text) {
     return;
   }
   if (window.speechSynthesis) {
-    speechSynthesis.cancel(); // остановить предыдущую озвучку
+    speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-GB'; u.pitch = 1.3; u.rate = 0.8;
     speechSynthesis.speak(u);
   }
 }
 
+var COLORS = ['#ffd6a5','#caffbf','#9bf6ff','#bdb2ff','#ffadad','#fdffb6'];
+var field = document.getElementById('playfield');
+var taskEl = document.getElementById('task');
+var fbEl = document.getElementById('fb');
+var scoreEl = document.getElementById('score');
+var levelEl = document.getElementById('level');
+var heartsEl = document.getElementById('hearts');
+var screen = document.getElementById('screen');
+var scrTitle = document.getElementById('scrTitle');
+var scrText = document.getElementById('scrText');
+var startBtn = document.getElementById('startBtn');
+
+var score = 0, lives = 3, balloons = [], current = null;
+var locked = true, running = false, last = 0;
+
 function rnd(n) { return Math.floor(Math.random() * n); }
-function pick3(w) {
-  var idx = [];
-  while (idx.length < 2) {
-    var i = rnd(WORDS.length);
-    if (WORDS[i].en !== w.en && idx.indexOf(i) < 0) idx.push(i);
+function shuffle(a) {
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t;
   }
-  return [w].concat(idx.map(function(i){ return WORDS[i]; }))
-            .sort(function(){ return Math.random() - 0.5; });
+  return a;
 }
-function norm(s) {
-  return s.toLowerCase()
-          .replace(/\(.*?\)/g,' ')
-          .replace(/['’]/g,'')
-          .replace(/[-–]/g,' ')
-          .replace(/,/g,' ')
-          .replace(/\s+/g,' ')
-          .trim();
+function levelNum() { return Math.floor(score / 5) + 1; }
+function setFb(cls, t) { fbEl.className = cls; fbEl.textContent = t; }
+function updateHud() {
+  scoreEl.textContent = score;
+  levelEl.textContent = levelNum();
+  heartsEl.textContent = new Array(lives + 1).join('\u2764\uFE0F');
 }
-
-var TABS = [
-  { name:'Учить слова',      fn:'study()' },
-  { name:'Слово → перевод',  fn:'quizEnRu()' },
-  { name:'Перевод → слово',  fn:'quizRuEn()' },
-  { name:'Аудирование',      fn:'quizAudio()' },
-  { name:'Впиши слово',      fn:'quizType()' }
-];
-var curTab = 0;
-
-function drawTabs() {
-  document.getElementById('tabs').innerHTML = TABS.map(function(t, i) {
-    return '<button class="tab' + (i === curTab ? ' active' : '') +
-           '" onclick="' + t.fn + '">' + t.name + '</button>';
-  }).join('');
-}
-
-// ===== ЭКРАН РЕЗУЛЬТАТА =====
-function showResult() {
-  drawTabs();
-  document.getElementById('card').innerHTML =
-    '<div class="center">' +
-    '<p class="hint">Сессия завершена!</p>' +
-    '<div class="enbig">' + q.score + ' из ' + q.total + '</div>' +
-    '<div class="rubig">правильных ответов</div>' +
-    '<div class="btnrow">' +
-    '<button class="btn" onclick="home()">К упражнениям</button>' +
-    '<button class="btn gold" onclick="' + q.restart + '()">Ещё раз</button>' +
-    '</div></div>';
-}
-
-// ===== ГЛАВНОЕ МЕНЮ УПРАЖНЕНИЙ =====
-function home() {
-  curTab = -1; drawTabs();
-  document.getElementById('card').innerHTML =
-    '<div class="center">' +
-    '<p class="hint">Выбери упражнение на вкладках выше.<br>' +
-    'В каждой сессии ' + N_QUEST + ' вопросов.</p></div>';
-}
-
-// ===== УЧИТЬ СЛОВА =====
-var searchQ = '';
-function study() {
-  curTab = 0; drawTabs();
-  var card = document.getElementById('card');
-  if (!document.getElementById('q')) {
-    card.innerHTML =
-      '<p class="hint">Нажми на 🔊, чтобы услышать слово.<br>Поиск по списку:</p>' +
-      '<input class="search" id="q" placeholder="Введите слово или перевод...">' +
-      '<div id="list"></div>';
-    document.getElementById('q').addEventListener('input', function() {
-      searchQ = this.value;
-      drawList();
-      this.focus();
-      this.setSelectionRange(this.value.length, this.value.length);
-    });
-  }
-  drawList();
-}
-function drawList() {
-  var list = WORDS.filter(function(w) {
-    return w.en.toLowerCase().indexOf(searchQ.toLowerCase()) >= 0 ||
-           w.ru.toLowerCase().indexOf(searchQ.toLowerCase()) >= 0;
+function clearBalloons() {
+  var old = balloons;
+  balloons = [];
+  old.forEach(function(b) {
+    if (b.el.parentNode) b.el.parentNode.removeChild(b.el);
   });
-  document.getElementById('list').innerHTML =
-    list.map(function(w) {
-      return '<div class="row">' +
-        '<div class="en">' + w.en + '</div>' +
-        '<div class="tr">/' + w.tr + '/</div>' +
-        '<div class="ru">' + w.ru + '</div>' +
-        '<button class="spk" onclick="speak(WORDS[' + WORDS.indexOf(w) +
-        '].say)">🔊</button></div>';
-    }).join('') || '<p class="hint">Ничего не найдено</p>';
 }
 
-// ===== СЛОВО → ПЕРЕВОД и ПЕРЕВОД → СЛОВО =====
-var q = null;
-function quizEnRu() { startChoice('en', 'quizEnRu'); }
-function quizRuEn() { startChoice('ru', 'quizRuEn'); }
-function startChoice(dir, restart) {
-  curTab = (dir === 'en') ? 1 : 2; drawTabs();
-  q = { dir: dir, restart: restart,
-        w: WORDS[rnd(WORDS.length)], score: 0, total: 0 };
-  drawChoice();
-}
-function drawChoice() {
-  var w = q.w;
-  var opts = pick3(w);
-  var askHtml, optText;
-  if (q.dir === 'en') {
-    askHtml = '<p class="hint">Как переводится?</p><div class="center">' +
-      '<div class="enbig">' + w.en + '</div>' +
-      '<div class="trbig">/' + w.tr + '/</div></div>';
-    optText = function(o){ return o.ru; };
-  } else {
-    askHtml = '<p class="hint">Как это по-английски?</p>' +
-      '<div class="center"><div class="rubig">' + w.ru + '</div></div>';
-    optText = function(o){ return o.en; };
-  }
-  document.getElementById('card').innerHTML =
-    '<div class="center">' +
-    '<button class="spk" onclick="speak(WORDS[' + WORDS.indexOf(w) +
-      '].say)" style="margin-bottom:8px">🔊</button></div>' +
-    askHtml + '<div class="opts">' +
-    opts.map(function(o){
-      return '<button class="opt" onclick="answer(\'' +
-        o.en.replace(/'/g,"\\'") + '\')">' + optText(o) + '</button>';
-    }).join('') + '</div>' +
-    '<div class="fb" id="fb"></div>' +
-    '<div class="score">Правильно: ' + q.score + ' из ' + q.total + '</div>';
-}
-function answer(en) {
-  q.total++;
-  if (en === q.w.en) {
-    q.score++;
-    speak(q.w.say);
-    setFb('ok', 'Верно!');
-    setTimeout(nextChoice, 1100);
-  } else {
-    speak(q.w.say);
-    setFb('err', 'Правильно: ' + q.w.en + ' — ' + q.w.ru);
-    setTimeout(nextChoice, 1900);
-  }
-}
-function setFb(cls, text) {
-  var f = document.getElementById('fb');
-  f.className = 'fb ' + cls;
-  f.textContent = text;
-  var s = document.querySelector('.score');
-  if (s) s.textContent = 'Правильно: ' + q.score + ' из ' + q.total;
-}
-function nextChoice() {
-  if (q.total >= N_QUEST) { showResult(); return; }
-  q.w = WORDS[rnd(WORDS.length)];
-  drawChoice();
+function newRound() {
+  clearBalloons();
+  var correct = WORDS[rnd(WORDS.length)];
+  current = correct;
+  taskEl.textContent = correct.ru;
+  var pool = WORDS.filter(function(x) { return x.en !== correct.en; });
+  shuffle(pool);
+  var opts = [correct].concat(pool.slice(0, 3));
+  shuffle(opts);
+  var h = field.clientHeight;
+  var n = opts.length;
+  var base = 26 + (levelNum() - 1) * 7;
+  opts.forEach(function(w, i) {
+    var el = document.createElement('div');
+    el.className = 'balloon';
+    el.textContent = w.en;
+    el.style.background = COLORS[rnd(COLORS.length)];
+    el.style.left = ((i + 0.5) * (100 / n)) + '%';
+    el.style.top = (h + 60) + 'px';
+    el.style.transform = 'translateX(-50%)';
+    field.appendChild(el);
+    var b = { el: el, w: w, correct: w.en === correct.en,
+              y: h + 60, v: base * (0.85 + Math.random() * 0.4),
+              dead: false, inert: false };
+    el.addEventListener('click', function() { tap(b); });
+    balloons.push(b);
+  });
+  locked = false;
 }
 
-// ===== АУДИРОВАНИЕ =====
-function quizAudio() {
-  curTab = 3; drawTabs();
-  q = { restart: 'quizAudio',
-        w: WORDS[rnd(WORDS.length)], score: 0, total: 0 };
-  drawAudio();
-}
-function drawAudio() {
-  var opts = pick3(q.w);
-  document.getElementById('card').innerHTML =
-    '<p class="hint">Слушай и выбери слово</p>' +
-    '<div class="center"><button class="spk" onclick="speak(WORDS[' +
-      WORDS.indexOf(q.w) + '].say)" style="width:56px;height:56px">🔊</button></div>' +
-    '<div class="opts">' +
-    opts.map(function(o){
-      return '<button class="opt" onclick="answerAudio(\'' +
-        o.en.replace(/'/g,"\\'") + '\')">' + o.en + '</button>';
-    }).join('') + '</div>' +
-    '<div class="fb" id="fb"></div>' +
-    '<div class="score">Правильно: ' + q.score + ' из ' + q.total + '</div>';
-  setTimeout(function(){ speak(q.w.say); }, 600);
-}
-function answerAudio(en) {
-  q.total++;
-  if (en === q.w.en) {
-    q.score++;
-    setFb('ok', 'Верно! ' + q.w.en + ' — ' + q.w.ru);
-    setTimeout(nextAudio, 1300);
+function tap(b) {
+  if (locked || b.dead || b.inert) return;
+  if (b.correct) {
+    b.dead = true;
+    score++;
+    updateHud();
+    setFb('ok', 'Верно! ' + b.w.en + ' [' + b.w.tr + '] — ' + b.w.ru);
+    speak(b.w.en);
+    b.el.classList.add('pop');
+    locked = true;
+    setTimeout(function() { if (running) newRound(); }, 900);
   } else {
-    setFb('err', 'Это ' + q.w.en + ' — ' + q.w.ru);
-    setTimeout(nextAudio, 2000);
+    b.inert = true;
+    b.el.classList.add('bad');
+    b.el.style.pointerEvents = 'none';
+    lives--;
+    updateHud();
+    setFb('err', 'Не то: ' + b.w.en + ' [' + b.w.tr + '] — ' + b.w.ru);
+    if (lives <= 0) gameOver();
   }
 }
-function nextAudio() {
-  if (q.total >= N_QUEST) { showResult(); return; }
-  q.w = WORDS[rnd(WORDS.length)];
-  drawAudio();
-}
 
-// ===== ВПИШИ СЛОВО =====
-function quizType() {
-  curTab = 4; drawTabs();
-  q = { restart: 'quizType',
-        w: WORDS[rnd(WORDS.length)], score: 0, total: 0 };
-  drawType();
-}
-function drawType() {
-  document.getElementById('card').innerHTML =
-    '<p class="hint">Слушай и напиши по-английски</p>' +
-    '<div class="center"><button class="spk" onclick="speak(WORDS[' +
-      WORDS.indexOf(q.w) + '].say)" style="width:56px;height:56px">🔊</button></div>' +
-    '<div class="center" style="margin-top:14px">' +
-    '<input type="text" class="typein" id="inp" autocomplete="off" ' +
-    'onkeydown="if(event.key===\'Enter\')checkType()"></div>' +
-    '<div class="btnrow"><button class="btn" onclick="checkType()">Проверить</button></div>' +
-    '<div class="fb" id="fb"></div>' +
-    '<div class="score">Правильно: ' + q.score + ' из ' + q.total + '</div>';
-  setTimeout(function(){ speak(q.w.say); }, 600);
-  setTimeout(function(){ var el = document.getElementById('inp');
-    if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 100);
-}
-function checkType() {
-  var val = norm(document.getElementById('inp').value);
-  if (!val) return;
-  q.total++;
-  if (val === norm(q.w.en)) {
-    q.score++;
-    setFb('ok', 'Верно! ' + q.w.en + ' — ' + q.w.ru);
-    setTimeout(nextType, 1100);
-  } else {
-    setFb('err', 'Правильно: ' + q.w.en + ' (/' + q.w.tr + '/)');
-    setTimeout(nextType, 2200);
+function loop(now) {
+  requestAnimationFrame(loop);
+  var dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  if (!running) return;
+  var escaped = false;
+  balloons.forEach(function(b) {
+    if (b.dead) return;
+    b.y -= b.v * dt;
+    if (b.y < -90) {
+      b.dead = true;
+      if (b.el.parentNode) b.el.parentNode.removeChild(b.el);
+      if (b.correct) escaped = true;
+    } else {
+      b.el.style.top = b.y + 'px';
+    }
+  });
+  if (escaped) {
+    locked = true;
+    lives--;
+    updateHud();
+    setFb('err', 'Улетело: ' + current.en + ' [' + current.tr + '] — ' + current.ru);
+    clearBalloons();
+    if (lives <= 0) { gameOver(); return; }
+    setTimeout(function() { if (running) newRound(); }, 900);
   }
 }
-function nextType() {
-  if (q.total >= N_QUEST) { showResult(); return; }
-  q.w = WORDS[rnd(WORDS.length)];
-  drawType();
+
+function gameOver() {
+  running = false;
+  clearBalloons();
+  var best = score;
+  try {
+    var old = parseInt(localStorage.getItem('slovolov4_best') || '0', 10);
+    if (score > old) localStorage.setItem('slovolov4_best', String(score));
+    else best = old;
+  } catch (e) {}
+  scrTitle.textContent = 'Игра окончена!';
+  scrText.innerHTML = 'Очки: <b>' + score + '</b><br>Рекорд: ' + best;
+  startBtn.textContent = 'Играть ещё';
+  screen.classList.remove('hidden');
 }
 
-home();
+startBtn.addEventListener('click', function() {
+  score = 0; lives = 3;
+  updateHud();
+  setFb('', '');
+  screen.classList.add('hidden');
+  clearBalloons();
+  running = true;
+  last = performance.now();
+  newRound();
+});
+
+updateHud();
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
